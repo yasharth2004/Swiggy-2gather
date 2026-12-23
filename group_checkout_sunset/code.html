@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Group Checkout (Sunset)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'swiggy-orange': '#FF5200',
+            'swiggy-orange-text': '#B83600',
+            'swiggy-tint-1': '#F58B55',
+            'swiggy-tint-2': '#F8AE88',
+            'swiggy-peach': '#FAD2BB',
+            'swiggy-salt': '#FFEDE3',
+            'swiggy-canvas': '#FDF5EE',
+            'mint-pill': '#ECFDF5',
+            'emerald-text': '#0E7C52',
+            'surface': '#FDF5EE',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1C1C1C',
+            'on-surface-variant': '#686B78',
+            'outline-subtle': '#FAD2BB',
+          },
+          borderRadius: {
+            'card': '22px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '1.1', letterSpacing: '-0.3px', fontWeight: '800' }],
+            'headline-md': ['18px', { lineHeight: '1.1', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '1.1', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-sm': ['14px', { lineHeight: '1.1', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '1.1', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '1.1', letterSpacing: '0px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .swiggy-masterbrand-header {
+      background:
+        linear-gradient(180deg, #FAD2BB 0%, #FFEDE3 22%, #FDF5EE 48%, #FDF5EE 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto swiggy-masterbrand-header relative flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Navigation Header -->
+    <header class="px-page-margin pt-lg pb-section-gap flex items-center justify-between gap-sm">
+      <a href="../plan-room-sunset/PlanRoomSunset.html" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-swiggy-peach/70 text-on-surface shadow-[0_4px_14px_rgba(0,0,0,0.05)] transition-transform duration-150 ease-out active:scale-95 shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-center">
+        Group checkout
+      </h1>
+
+      <span id="paid-status-pill" class="inline-flex items-center rounded-full bg-surface-card border border-swiggy-orange/40 px-section-gap py-xs text-swiggy-orange-text font-label text-label-sm shadow-sm tabular-nums shrink-0">
+        2/4 paid
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-section-gap px-page-margin">
+
+      <!-- 2. Selected Experience Summary Card -->
+      <section aria-label="Selected experience" class="w-full rounded-card bg-surface-card border border-swiggy-peach/70 p-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center gap-section-gap">
+        <img src="images/image_1.png" alt="Rooftop live music venue" class="w-16 h-16 rounded-input object-cover shrink-0 bg-surface">
+
+        <div class="flex-1 min-w-0 flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center rounded-full bg-swiggy-salt px-sm py-xs text-swiggy-orange-text font-label text-label-sm tabular-nums">
+              Scenes · 4 spots
+            </span>
+          </div>
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+            Indie Live Music Night
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Sat, 19 Dec · 7:30 PM · Indiranagar Social
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Group Commitment Tracker Card -->
+      <section aria-label="Group spots tracker" class="w-full rounded-card bg-surface-card border border-swiggy-peach/70 p-page-margin shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-section-gap">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">
+            Group spots (4)
+          </h2>
+          <button type="button" class="font-label text-label-sm text-swiggy-orange-text hover:underline shrink-0">
+            Swap / release spot
+          </button>
+        </header>
+
+        <!-- 4 Compact Member Rows -->
+        <div class="flex flex-col divide-y divide-swiggy-salt">
+          <!-- Row 1: Rahul -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="images/image_2.png" alt="Rahul" class="w-9 h-9 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rahul</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Spot #1</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm tabular-nums shrink-0">
+              Paid · ₹499
+            </span>
+          </div>
+
+          <!-- Row 2: Ananya -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="images/image_3.png" alt="Ananya" class="w-9 h-9 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Spot #2</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm tabular-nums shrink-0">
+              Paid · ₹499
+            </span>
+          </div>
+
+          <!-- Row 3: You -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="images/image_4.png" alt="You" class="w-9 h-9 rounded-full object-cover ring-2 ring-swiggy-orange shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">You</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-swiggy-orange-text tabular-nums">Spot #3 · Paying now</span>
+              </div>
+            </div>
+            <span id="your-share-pill" class="inline-flex items-center rounded-full bg-swiggy-salt border border-swiggy-orange/30 px-section-gap py-xs text-swiggy-orange-text font-label text-label-sm shrink-0">
+              Your share
+            </span>
+          </div>
+
+          <!-- Row 4: Kabir -->
+          <div class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <img src="images/image_5.png" alt="Kabir" class="w-9 h-9 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Kabir</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Spot #4</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-swiggy-peach/65 border border-swiggy-tint-2 px-section-gap py-xs text-on-surface font-label text-label-sm shrink-0">
+              Pending
+            </span>
+          </div>
+        </div>
+
+        <!-- Thin Progress Bar (50% filled) -->
+        <div class="w-full h-1.5 rounded-full bg-swiggy-salt overflow-hidden">
+          <div id="spots-progress-bar" class="h-full rounded-full bg-gradient-to-r from-swiggy-orange to-swiggy-tint-1 transition-all duration-300" style="width: 50%;"></div>
+        </div>
+      </section>
+
+      <!-- 4. Your Individual Share Card -->
+      <section aria-label="Your share breakdown" class="w-full rounded-card bg-surface-card border border-swiggy-orange/20 p-page-margin shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-section-gap">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Your share only
+          </h2>
+          <span class="inline-flex items-center gap-xs rounded-full bg-mint-pill px-sm py-xs text-emerald-text font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+            <span>No fronting the full bill</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">1x General entry ticket</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹499</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Group booking discount</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-emerald-text tabular-nums">-₹50</span>
+          </div>
+
+          <div class="border-t border-swiggy-salt my-xs"></div>
+
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total to pay</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹449</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Payment Method Row -->
+      <section aria-label="Payment method" class="w-full rounded-card bg-surface-card border border-swiggy-peach/70 px-page-margin py-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="w-9 h-9 rounded-full bg-swiggy-salt inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-swiggy-orange-text" aria-hidden="true">account_balance_wallet</span>
+          </span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+            UPI · Google Pay / PhonePe
+          </span>
+        </div>
+
+        <button type="button" class="font-label text-label-lg text-swiggy-orange-text hover:underline shrink-0">
+          Change
+        </button>
+      </section>
+    </main>
+
+    <!-- 6. Sticky Bottom CTA Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-card/95 backdrop-blur-md border-t border-swiggy-peach/60 px-page-margin py-section-gap shadow-[0_-8px_24px_rgba(0,0,0,0.04)]">
+      <button id="pay-cta-btn" type="button" class="w-full rounded-full bg-swiggy-orange px-lg py-section-gap text-white font-title text-title-md font-bold shadow-[0_6px_18px_rgba(255,82,0,0.28)] transition-transform duration-150 ease-out active:scale-[0.98] inline-flex items-center justify-center tabular-nums">
+        <span>Pay ₹449 &amp; lock spot</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var payBtn = document.getElementById('pay-cta-btn');
+      var paidPill = document.getElementById('paid-status-pill');
+      var sharePill = document.getElementById('your-share-pill');
+      var progressBar = document.getElementById('spots-progress-bar');
+
+      if (payBtn) {
+        payBtn.addEventListener('click', function () {
+          payBtn.querySelector('span').textContent = 'Spot Locked · Paid ₹449 ✓';
+          if (paidPill) paidPill.textContent = '3/4 Paid';
+          if (sharePill) {
+            sharePill.textContent = 'Paid · ₹449';
+            sharePill.className = 'inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm tabular-nums shrink-0';
+          }
+          if (progressBar) progressBar.style.width = '75%';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

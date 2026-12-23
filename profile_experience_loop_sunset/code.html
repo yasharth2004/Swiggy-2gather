@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Profile &amp; Experience Loop (Sunset)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'peach-tint': '#FFEDE3',
+            'mint-pill': '#ECFDF5',
+            'emerald-text': '#0E7C52',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sunset-mesh-header {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 82, 0, 0.16) 0%, rgba(255, 82, 0, 0) 54%),
+        radial-gradient(circle at 88% 10%, rgba(252, 128, 25, 0.20) 0%, rgba(252, 128, 25, 0) 52%),
+        radial-gradient(circle at 52% 24%, rgba(255, 237, 227, 0.65) 0%, rgba(255, 237, 227, 0) 58%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 48%, #F8F8FA 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto sunset-mesh-header relative flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Profile Header -->
+    <header class="px-page-margin pt-lg pb-section-gap flex flex-col gap-section-gap relative">
+      <!-- Top-right Settings Gear -->
+      <div class="flex items-start justify-between gap-sm">
+        <div class="flex items-center gap-section-gap min-w-0">
+          <div class="w-14 h-14 rounded-full p-xs bg-gradient-to-tr from-coral-rose to-warm-orange shadow-[0_4px_12px_rgba(255,94,126,0.22)] shrink-0">
+            <img src="images/image_1.png" alt="Aarav Sharma" class="w-full h-full rounded-full object-cover ring-2 ring-surface-card">
+          </div>
+
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Aarav Sharma
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Indiranagar · 12 outings completed
+            </p>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Settings and privacy" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card text-on-surface shadow-[0_4px_14px_rgba(0,0,0,0.05)] transition-transform duration-150 ease-out active:scale-95 shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </button>
+      </div>
+
+      <!-- Interest Tags Row -->
+      <div class="flex items-center gap-sm overflow-x-auto no-scrollbar">
+        <span class="shrink-0 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+          Live music
+        </span>
+        <span class="shrink-0 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+          Affordable dining
+        </span>
+        <span class="shrink-0 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+          Stand-up comedy
+        </span>
+        <span class="shrink-0 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+          Rooftops
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-section-gap px-page-margin">
+
+      <!-- 2. Segmented Tab Bar -->
+      <div role="tablist" aria-label="Profile sections" class="w-full rounded-full bg-surface-card border border-outline-subtle p-xs shadow-[0_4px_16px_rgba(0,0,0,0.04)] grid grid-cols-3 gap-xs">
+        <button type="button" role="tab" aria-selected="false" data-profile-tab="upcoming" class="profile-tab rounded-full py-sm px-sm text-on-surface-variant font-label text-label-sm text-center transition-colors duration-150">
+          Upcoming
+        </button>
+        <button type="button" role="tab" aria-selected="true" data-profile-tab="past" class="profile-tab rounded-full py-sm px-sm bg-coral-rose text-white font-bold font-label text-label-sm text-center shadow-[0_4px_12px_rgba(255,82,0,0.22)] transition-colors duration-150">
+          Past outings
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-profile-tab="friends" class="profile-tab rounded-full py-sm px-sm text-on-surface-variant font-label text-label-sm text-center tabular-nums transition-colors duration-150">
+          Friends (18)
+        </button>
+      </div>
+
+      <!-- 3. Past Outing Memory Card -->
+      <article aria-label="Past outing memory" class="w-full overflow-hidden rounded-card bg-surface-card border border-outline-subtle shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+        <div class="relative w-full h-40 bg-surface">
+          <img src="images/image_2.png" alt="Friends at rooftop live music and dinner" class="w-full h-full object-cover">
+          <span class="absolute top-section-gap left-section-gap inline-flex items-center rounded-full bg-surface-card/90 backdrop-blur-md px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm tabular-nums">
+            Checked in · 4/4
+          </span>
+          <span class="absolute top-section-gap right-section-gap inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm shadow-sm tabular-nums">
+            ★ 4.8 group rating
+          </span>
+        </div>
+
+        <div class="p-page-margin flex flex-col gap-section-gap">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+              Saturday night out · Indiranagar Social
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              12 Dec · Scenes + Dineout · 4 friends
+            </p>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+              <img src="images/image_3.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+              <img src="images/image_4.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+              <img src="images/image_5.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+              <img src="images/image_1.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Rahul, Ananya, Kabir &amp; You
+            </span>
+          </div>
+
+          <a href="../create-shared-plan-sunset/CreateSharedPlanSunset.html" class="w-full rounded-full bg-coral-rose px-lg py-section-gap text-white font-bold font-title text-title-sm shadow-[0_6px_18px_rgba(255,82,0,0.28)] transition-transform duration-150 active:scale-[0.98] inline-flex items-center justify-center">
+            Plan again with this group
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Next Experience Recommendation Card -->
+      <section aria-label="Next experience recommendation" class="flex flex-col gap-sm">
+        <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface-variant px-xs">
+          Based on your last outing
+        </h3>
+
+        <article class="w-full rounded-card bg-surface-card border border-outline-subtle p-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center gap-section-gap">
+          <img src="images/image_6.png" alt="Sunday Acoustic Unplugged venue" class="w-16 h-16 rounded-input object-cover shrink-0 bg-surface">
+
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-text font-label text-label-sm">
+                Scenes
+              </span>
+              <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-rose font-bold font-label text-label-sm tabular-nums">
+                91% group match
+              </span>
+            </div>
+            <h4 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+              Sunday Acoustic Unplugged
+            </h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Koramangala · ₹450/person
+            </p>
+          </div>
+
+          <a href="../create-shared-plan-sunset/CreateSharedPlanSunset.html" class="shrink-0 rounded-full bg-coral-rose px-section-gap py-sm text-white font-bold font-label text-label-sm transition-transform duration-150 active:scale-95">
+            Start plan
+          </a>
+        </article>
+      </section>
+
+      <!-- 5. Privacy & Preferences Quick Row -->
+      <a href="#privacy-settings" class="w-full rounded-card bg-surface-card border border-outline-subtle px-page-margin py-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center justify-between gap-sm transition-colors duration-150 hover:bg-surface/60">
+        <div class="flex items-center gap-section-gap min-w-0">
+          <span class="w-9 h-9 rounded-full bg-peach-tint inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-coral-text" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+              Presence &amp; visibility settings
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Friends only · Auto-expire 4h
+            </span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant text-headline-md shrink-0" aria-hidden="true">chevron_right</span>
+      </a>
+    </main>
+
+    <!-- 6. Fixed Bottom Navigation Bar (Profile Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-card/95 backdrop-blur-md border-t border-outline-subtle shadow-[0_-4px_20px_rgba(0,0,0,0.04)] px-sm py-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../home-discover-sunset/HomeDiscoverSunset.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../explore-sunset/ExploreSunset.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="../plan-room-sunset/PlanRoomSunset.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out">
+            <span class="relative inline-flex">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_note</span>
+              <span role="status" aria-label="New plan activity" class="absolute -top-0.5 -right-0.5 inline-block w-2 h-2 rounded-full bg-coral-rose"></span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Plans</span>
+          </a>
+        </li>
+        <li>
+          <a href="#activity" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Activity</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" aria-current="page" class="flex flex-col items-center gap-xs py-xs text-coral-text">
+            <span class="material-symbols-outlined text-coral-rose text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.profile-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            if (active) {
+              t.className = 'profile-tab rounded-full py-sm px-sm bg-coral-rose text-white font-bold font-label text-label-sm text-center shadow-[0_4px_12px_rgba(255,82,0,0.22)] transition-colors duration-150';
+            } else {
+              t.className = 'profile-tab rounded-full py-sm px-sm text-on-surface-variant font-label text-label-sm text-center transition-colors duration-150';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

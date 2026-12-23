@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Explore (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'amber-pill': '#FFEDE3',
+            'amber-text': '#8C2800',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'chip-neutral': '#F1F1F6',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+            'emerald-dot': '#1BA672',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunset-mesh-header {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 82, 0, 0.14) 0%, rgba(255, 82, 0, 0) 45%),
+        radial-gradient(circle at 88% 12%, rgba(252, 128, 25, 0.18) 0%, rgba(252, 128, 25, 0) 45%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 38%, #F8F8FA 100%);
+    }
+    .sunset-card {
+      background:
+        radial-gradient(circle at 8% 15%, rgba(255, 82, 0, 0.05) 0%, rgba(255, 82, 0, 0) 52%),
+        radial-gradient(circle at 92% 85%, rgba(252, 128, 25, 0.08) 0%, rgba(252, 128, 25, 0) 52%),
+        #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full sunset-mesh-header flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Web Top Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full bg-surface-card/90 backdrop-blur-md border-b border-outline-subtle">
+      <div class="max-w-[1280px] mx-auto px-xl py-section-gap flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-lg shrink-0">
+          <a href="../home-discover-web/HomeDiscoverWeb.html" class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-input bg-coral-rose shadow-[0_4px_12px_rgba(255,82,0,0.22)] inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-white" aria-hidden="true">hub</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Gather</span>
+          </a>
+          <div class="flex items-center gap-xs rounded-full bg-surface border border-outline-subtle px-section-gap py-xs">
+            <span class="material-symbols-outlined text-coral-rose text-title-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Indiranagar, Bengaluru</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-sm bg-surface/80 border border-outline-subtle rounded-full p-xs">
+          <a href="../home-discover-web/HomeDiscoverWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="../explore-web/ExploreWeb.html" aria-current="page" class="inline-flex items-center gap-xs rounded-full bg-coral-rose px-page-margin py-xs text-white font-bold font-label text-label-lg shadow-[0_4px_12px_rgba(255,82,0,0.20)]">
+            <span class="material-symbols-outlined text-title-md text-white" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../plan-room-web/PlanRoomWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="relative inline-flex">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+              <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-coral-rose"></span>
+            </span>
+            <span>Plans</span>
+          </a>
+          <a href="../profile-loop-web/ProfileLoopWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-section-gap shrink-0">
+          <button type="button" class="inline-flex items-center gap-xs rounded-full bg-surface-card border border-outline-subtle px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm hover:bg-surface">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">map</span>
+            <span>Map view</span>
+          </button>
+          <img src="images/image_1.png" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-card shadow-sm">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1280px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Search + Filter Toolbar -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-page-margin">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Explore experiences</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Curated Dineout &amp; Scenes spots matched to your group</p>
+        </div>
+
+        <div class="flex items-center gap-sm rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm shadow-[0_4px_16px_rgba(0,0,0,0.04)] w-full md:w-[420px]">
+          <span class="material-symbols-outlined text-on-surface-variant text-headline-md shrink-0" aria-hidden="true">search</span>
+          <input id="explore-search" type="search" placeholder="Search restaurants, concerts, comedy..." aria-label="Search restaurants, concerts, comedy" class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+          <button type="button" aria-label="Filter options" class="inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <div id="filter-chips" role="tablist" aria-label="Experience filters" class="flex flex-wrap items-center gap-sm">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-chip rounded-full bg-coral-rose px-page-margin py-sm text-white font-bold font-label text-label-lg shadow-[0_4px_12px_rgba(255,82,0,0.22)]">
+          All
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="dineout" class="filter-chip rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm text-on-surface font-label text-label-lg hover:bg-chip-neutral">
+          Dineout
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="scenes" class="filter-chip rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm text-on-surface font-label text-label-lg hover:bg-chip-neutral">
+          Scenes
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="under500" class="filter-chip rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm text-on-surface font-label text-label-lg tabular-nums hover:bg-chip-neutral">
+          Under ₹500
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="tonight" class="filter-chip rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm text-on-surface font-label text-label-lg hover:bg-chip-neutral">
+          Tonight
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="nearme" class="filter-chip rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm text-on-surface font-label text-label-lg hover:bg-chip-neutral">
+          Near me
+        </button>
+      </div>
+
+      <!-- 3-Column Experience Grid -->
+      <section aria-label="Experience listings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+
+        <!-- Card 1: Toit Brewpub -->
+        <article data-category="dineout tonight nearme" class="experience-card flex flex-col overflow-hidden rounded-card sunset-card border border-coral-rose/15 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+          <div class="relative w-full h-52 bg-surface">
+            <img src="images/image_2.png" alt="Toit Brewpub rooftop dining at dusk" class="w-full h-full object-cover">
+            <span class="absolute top-section-gap left-section-gap inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+              Dineout
+            </span>
+            <div class="absolute top-section-gap right-section-gap flex items-center gap-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md px-sm py-xs text-on-surface font-label text-label-sm shadow-sm tabular-nums">★ 4.6</span>
+              <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs text-coral-rose font-bold font-label text-label-sm shadow-sm tabular-nums">88% group match</span>
+            </div>
+          </div>
+
+          <div class="p-page-margin flex flex-col gap-section-gap flex-1 justify-between">
+            <div class="flex flex-col gap-section-gap">
+              <header class="flex flex-col gap-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Toit Brewpub · Indiranagar</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Craft beer &amp; wood-fired pizza · 1.4 km · ₹600/person</p>
+              </header>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="inline-flex items-center rounded-full bg-chip-neutral px-section-gap py-xs font-label text-label-sm text-on-surface tabular-nums">7:30 PM</span>
+                <span class="inline-flex items-center rounded-full bg-chip-neutral px-section-gap py-xs font-label text-label-sm text-on-surface tabular-nums">8:00 PM</span>
+                <span class="inline-flex items-center rounded-full bg-chip-neutral px-section-gap py-xs font-label text-label-sm text-on-surface tabular-nums">9:00 PM</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-subtle">
+              <div class="flex items-center gap-sm min-w-0">
+                <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                  <img src="images/image_3.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_4.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ananya &amp; Kabir</span>
+              </div>
+              <a href="../create-shared-plan-web/CreateSharedPlanWeb.html" class="inline-flex items-center justify-center rounded-full bg-coral-rose px-page-margin py-sm text-white font-bold font-label text-label-lg shrink-0 shadow-[0_4px_12px_rgba(255,82,0,0.22)]">
+                Create plan
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 2: Saturday Stand-Up Special -->
+        <article data-category="scenes under500 tonight" class="experience-card flex flex-col overflow-hidden rounded-card sunset-card border border-coral-rose/15 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+          <div class="relative w-full h-52 bg-surface">
+            <img src="images/image_5.png" alt="Intimate stand-up comedy club stage with warm lighting" class="w-full h-full object-cover">
+            <span class="absolute top-section-gap left-section-gap inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+              Scenes
+            </span>
+            <div class="absolute top-section-gap right-section-gap flex items-center gap-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md px-sm py-xs text-on-surface font-label text-label-sm shadow-sm tabular-nums">★ 4.8</span>
+              <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs text-coral-rose font-bold font-label text-label-sm shadow-sm tabular-nums">91% group match</span>
+            </div>
+          </div>
+
+          <div class="p-page-margin flex flex-col gap-section-gap flex-1 justify-between">
+            <div class="flex flex-col gap-section-gap">
+              <header class="flex flex-col gap-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Saturday stand-up special</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">The Comedy Theatre · 2.1 km · ₹399/person</p>
+              </header>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="inline-flex items-center rounded-full bg-chip-neutral px-section-gap py-xs font-label text-label-sm text-on-surface tabular-nums">Sat, 8:00 PM</span>
+                <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs font-label text-label-sm text-amber-text">Few seats left</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-subtle">
+              <div class="flex items-center gap-sm min-w-0">
+                <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                  <img src="images/image_1.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_6.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_7.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Rahul &amp; 2 others</span>
+              </div>
+              <a href="../create-shared-plan-web/CreateSharedPlanWeb.html" class="inline-flex items-center justify-center rounded-full bg-coral-rose px-page-margin py-sm text-white font-bold font-label text-label-lg shrink-0 shadow-[0_4px_12px_rgba(255,82,0,0.22)]">
+                Create plan
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 3: The Courtyard Bistro -->
+        <article data-category="dineout nearme" class="experience-card flex flex-col overflow-hidden rounded-card sunset-card border border-coral-rose/15 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+          <div class="relative w-full h-52 bg-surface">
+            <img src="images/image_8.png" alt="Garden courtyard bistro with warm fairy lights" class="w-full h-full object-cover">
+            <span class="absolute top-section-gap left-section-gap inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+              Dineout
+            </span>
+            <div class="absolute top-section-gap right-section-gap flex items-center gap-xs">
+              <span class="inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md px-sm py-xs text-on-surface font-label text-label-sm shadow-sm tabular-nums">★ 4.5</span>
+              <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs text-coral-rose font-bold font-label text-label-sm shadow-sm tabular-nums">85% group match</span>
+            </div>
+          </div>
+
+          <div class="p-page-margin flex flex-col gap-section-gap flex-1 justify-between">
+            <div class="flex flex-col gap-section-gap">
+              <header class="flex flex-col gap-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">The Courtyard Bistro</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Mediterranean &amp; tapas · 1.1 km · ₹550/person</p>
+              </header>
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="inline-flex items-center rounded-full bg-chip-neutral px-section-gap py-xs font-label text-label-sm text-on-surface tabular-nums">7:00 PM</span>
+                <span class="inline-flex items-center rounded-full bg-chip-neutral px-section-gap py-xs font-label text-label-sm text-on-surface tabular-nums">8:30 PM</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-subtle">
+              <div class="flex items-center gap-sm min-w-0">
+                <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                  <img src="images/image_3.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_6.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 friends saved</span>
+              </div>
+              <a href="../create-shared-plan-web/CreateSharedPlanWeb.html" class="inline-flex items-center justify-center rounded-full bg-coral-rose px-page-margin py-sm text-white font-bold font-label text-label-lg shrink-0 shadow-[0_4px_12px_rgba(255,82,0,0.22)]">
+                Create plan
+              </a>
+            </footer>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.experience-card');
+      const searchInput = document.getElementById('explore-search');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '');
+        cards.forEach(function (card) {
+          const cats = (card.getAttribute('data-category') || '').split(' ');
+          const text = card.textContent.toLowerCase();
+          const matchesCat = activeFilter === 'all' || cats.includes(activeFilter);
+          const matchesSearch = !query || text.includes(query);
+          card.hidden = !(matchesCat && matchesSearch);
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach(function (c) {
+            const isSelected = c === chip;
+            c.setAttribute('aria-selected', String(isSelected));
+            if (isSelected) {
+              c.className = 'filter-chip rounded-full bg-coral-rose px-page-margin py-sm text-white font-bold font-label text-label-lg shadow-[0_4px_12px_rgba(255,82,0,0.22)]';
+            } else {
+              c.className = 'filter-chip rounded-full bg-surface-card border border-outline-subtle px-page-margin py-sm text-on-surface font-label text-label-lg hover:bg-chip-neutral';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

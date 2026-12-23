@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Create Shared Plan (Sunset)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'peach-tint': '#FFEDE3',
+            'emerald-text': '#0E7C52',
+            'orange-text': '#8C2800',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+            'outline-input': '#D4D5D9',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'plan-gap': '14px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunset-mesh-header {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 82, 0, 0.16) 0%, rgba(255, 82, 0, 0) 55%),
+        radial-gradient(circle at 88% 10%, rgba(252, 128, 25, 0.20) 0%, rgba(252, 128, 25, 0) 52%),
+        radial-gradient(circle at 52% 24%, rgba(255, 237, 227, 0.65) 0%, rgba(255, 237, 227, 0) 58%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 48%, #F8F8FA 100%);
+    }
+    /* Dual-thumb range slider styling */
+    .range-slider-input {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: none;
+      background: transparent;
+    }
+    .range-slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2.5px solid #FF5200;
+      box-shadow: 0 2px 8px rgba(255, 82, 0, 0.30);
+      cursor: pointer;
+    }
+    .range-slider-input::-moz-range-thumb {
+      pointer-events: auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2.5px solid #FF5200;
+      box-shadow: 0 2px 8px rgba(255, 82, 0, 0.30);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto sunset-mesh-header relative flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Navigation Header -->
+    <header class="px-page-margin pt-lg pb-plan-gap flex items-center justify-between gap-sm">
+      <a href="../home-discover-sunset/HomeDiscoverSunset.html" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card text-on-surface shadow-[0_4px_14px_rgba(0,0,0,0.05)] transition-transform duration-150 ease-out active:scale-95 shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-center">
+        Create shared plan
+      </h1>
+
+      <button id="reset-plan-btn" type="button" class="inline-flex items-center justify-center px-sm py-xs rounded-full text-coral-text font-label text-label-lg transition-opacity duration-150 hover:opacity-80 active:scale-95 shrink-0">
+        <span data-design-text-token="label-lg">Reset</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-plan-gap px-page-margin">
+
+      <!-- 2. Selected Experience Summary Card (Pre-filled) -->
+      <section aria-label="Selected experience" class="w-full rounded-card bg-surface-card border border-outline-subtle p-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center gap-section-gap">
+        <img src="images/image_1.png" alt="Rooftop live music venue with warm lights" class="w-16 h-16 rounded-input object-cover shrink-0 bg-surface">
+
+        <div class="flex-1 min-w-0 flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-text font-label text-label-sm">
+              Scenes
+            </span>
+          </div>
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+            Indie Live Music Night
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Indiranagar Social · ₹499/person
+          </p>
+        </div>
+
+        <a href="../explore-sunset/ExploreSunset.html" class="shrink-0 font-label text-label-lg text-coral-text hover:underline self-center px-xs py-xs">
+          Change
+        </a>
+      </section>
+
+      <!-- 3. Plan Details Card -->
+      <section aria-label="Plan details" class="w-full rounded-card bg-surface-card border border-outline-subtle p-page-margin shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-plan-gap">
+        <!-- Plan Name -->
+        <div class="flex flex-col gap-sm">
+          <label for="plan-name-input" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+            Plan name
+          </label>
+          <input id="plan-name-input" type="text" value="Saturday night out" class="w-full rounded-input bg-surface-card border border-outline-subtle px-section-gap py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-coral-rose focus:ring-1 focus:ring-coral-rose focus:outline-none">
+        </div>
+
+        <!-- Date & Time Row -->
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" class="flex items-center gap-sm rounded-full bg-surface border border-outline-subtle px-section-gap py-sm text-left transition-colors duration-150 hover:border-coral-rose/40">
+            <span class="material-symbols-outlined text-title-md text-coral-text shrink-0" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sat, 19 Dec</span>
+          </button>
+
+          <button type="button" class="flex items-center gap-sm rounded-full bg-surface border border-outline-subtle px-section-gap py-sm text-left transition-colors duration-150 hover:border-coral-rose/40">
+            <span class="material-symbols-outlined text-title-md text-coral-text shrink-0" aria-hidden="true">schedule</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">7:30 PM</span>
+          </button>
+        </div>
+
+        <!-- Target Budget per Person -->
+        <div class="flex flex-col gap-sm pt-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+              Budget / person
+            </span>
+            <span id="budget-display" data-design-text-token="label-lg" class="font-label text-label-lg text-coral-text tabular-nums">
+              ₹300 – ₹600
+            </span>
+          </div>
+
+          <!-- Dual-thumb Range Slider -->
+          <div class="relative w-full h-7 flex items-center">
+            <div class="w-full h-1.5 rounded-full bg-outline-subtle relative overflow-hidden">
+              <div id="budget-track" class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-coral-rose to-warm-orange" style="left: 20%; right: 50%;"></div>
+            </div>
+            <input id="budget-min" type="range" min="100" max="1100" step="50" value="300" aria-label="Minimum budget per person" class="range-slider-input absolute inset-0 w-full h-full m-0">
+            <input id="budget-max" type="range" min="100" max="1100" step="50" value="600" aria-label="Maximum budget per person" class="range-slider-input absolute inset-0 w-full h-full m-0">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Invite Friends Section -->
+      <section aria-label="Invite friends" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between px-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Invite friends
+          </h2>
+          <span id="selected-count-badge" class="inline-flex items-center rounded-full bg-peach-tint border border-coral-rose/20 px-section-gap py-xs text-coral-text font-label text-label-sm tabular-nums">
+            3 selected
+          </span>
+        </div>
+
+        <!-- Friend List Card -->
+        <div class="w-full rounded-card bg-surface-card border border-outline-subtle shadow-[0_8px_24px_rgba(0,0,0,0.05)] divide-y divide-outline-subtle overflow-hidden">
+          <!-- Row 1: Rahul (Checked) -->
+          <button type="button" data-friend-row aria-pressed="true" class="w-full px-page-margin py-section-gap flex items-center justify-between gap-section-gap text-left transition-colors duration-150 hover:bg-surface/60">
+            <div class="flex items-center gap-section-gap min-w-0">
+              <img src="images/image_2.png" alt="Rahul" class="w-10 h-10 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Rahul</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-emerald-text">Down for tonight</span>
+              </div>
+            </div>
+            <span data-check-circle class="w-6 h-6 rounded-full bg-gradient-to-r from-coral-rose to-warm-orange inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-surface-card" aria-hidden="true">check</span>
+            </span>
+          </button>
+
+          <!-- Row 2: Ananya (Checked) -->
+          <button type="button" data-friend-row aria-pressed="true" class="w-full px-page-margin py-section-gap flex items-center justify-between gap-section-gap text-left transition-colors duration-150 hover:bg-surface/60">
+            <div class="flex items-center gap-section-gap min-w-0">
+              <img src="images/image_3.png" alt="Ananya" class="w-10 h-10 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-orange-text">Looking for dinner</span>
+              </div>
+            </div>
+            <span data-check-circle class="w-6 h-6 rounded-full bg-gradient-to-r from-coral-rose to-warm-orange inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-surface-card" aria-hidden="true">check</span>
+            </span>
+          </button>
+
+          <!-- Row 3: Kabir (Checked) -->
+          <button type="button" data-friend-row aria-pressed="true" class="w-full px-page-margin py-section-gap flex items-center justify-between gap-section-gap text-left transition-colors duration-150 hover:bg-surface/60">
+            <div class="flex items-center gap-section-gap min-w-0">
+              <img src="images/image_4.png" alt="Kabir" class="w-10 h-10 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Kabir</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-emerald-text">Free tonight</span>
+              </div>
+            </div>
+            <span data-check-circle class="w-6 h-6 rounded-full bg-gradient-to-r from-coral-rose to-warm-orange inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-surface-card" aria-hidden="true">check</span>
+            </span>
+          </button>
+
+          <!-- Row 4: Sneha (Unchecked) -->
+          <button type="button" data-friend-row aria-pressed="false" class="w-full px-page-margin py-section-gap flex items-center justify-between gap-section-gap text-left transition-colors duration-150 hover:bg-surface/60">
+            <div class="flex items-center gap-section-gap min-w-0">
+              <img src="images/image_5.png" alt="Sneha" class="w-10 h-10 rounded-full object-cover shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Sneha</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Comedy · Offline</span>
+              </div>
+            </div>
+            <span data-check-circle class="w-6 h-6 rounded-full border-2 border-outline-input bg-surface-card inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[15px] text-surface-card hidden" aria-hidden="true">check</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Shareable Invite Row -->
+        <div class="grid grid-cols-2 gap-sm pt-xs">
+          <button id="copy-link-btn" type="button" class="inline-flex items-center justify-center gap-sm rounded-full bg-peach-tint border border-coral-rose/20 px-section-gap py-sm text-coral-text font-label text-label-lg transition-transform duration-150 active:scale-95">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">link</span>
+            <span id="copy-link-label">Copy invite link</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center justify-center gap-sm rounded-full bg-peach-tint border border-coral-rose/20 px-section-gap py-sm text-coral-text font-label text-label-lg transition-transform duration-150 active:scale-95">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">qr_code_2</span>
+            <span>Share QR code</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Sticky Bottom CTA Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-card/95 backdrop-blur-md border-t border-outline-subtle px-page-margin py-section-gap shadow-[0_-8px_24px_rgba(0,0,0,0.04)]">
+      <button type="button" class="w-full rounded-full bg-coral-rose px-lg py-section-gap text-white font-title text-title-md font-bold shadow-[0_6px_18px_rgba(255,82,0,0.28)] transition-transform duration-150 ease-out active:scale-[0.98] inline-flex items-center justify-center gap-sm">
+        <span>Launch plan room →</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var minInput = document.getElementById('budget-min');
+      var maxInput = document.getElementById('budget-max');
+      var track = document.getElementById('budget-track');
+      var display = document.getElementById('budget-display');
+      var countBadge = document.getElementById('selected-count-badge');
+      var friendRows = document.querySelectorAll('[data-friend-row]');
+      var planNameInput = document.getElementById('plan-name-input');
+      var resetBtn = document.getElementById('reset-plan-btn');
+      var copyBtn = document.getElementById('copy-link-btn');
+      var copyLabel = document.getElementById('copy-link-label');
+
+      function updateBudget() {
+        var minVal = parseInt(minInput.value, 10);
+        var maxVal = parseInt(maxInput.value, 10);
+        if (minVal > maxVal - 50) {
+          if (this === minInput) {
+            minVal = maxVal - 50;
+            minInput.value = minVal;
+          } else {
+            maxVal = minVal + 50;
+            maxInput.value = maxVal;
+          }
+        }
+        var minPercent = ((minVal - 100) / 1000) * 100;
+        var maxPercent = ((maxVal - 100) / 1000) * 100;
+        track.style.left = minPercent + '%';
+        track.style.right = (100 - maxPercent) + '%';
+        display.textContent = '₹' + minVal + ' – ₹' + maxVal;
+      }
+
+      minInput.addEventListener('input', updateBudget);
+      maxInput.addEventListener('input', updateBudget);
+
+      function updateCount() {
+        var count = 0;
+        friendRows.forEach(function (row) {
+          if (row.getAttribute('aria-pressed') === 'true') count++;
+        });
+        countBadge.textContent = count + ' selected';
+      }
+
+      function setRowChecked(row, checked) {
+        row.setAttribute('aria-pressed', checked ? 'true' : 'false');
+        var circle = row.querySelector('[data-check-circle]');
+        var icon = circle.querySelector('.material-symbols-outlined');
+        if (checked) {
+          circle.className = 'w-6 h-6 rounded-full bg-gradient-to-r from-coral-rose to-warm-orange inline-flex items-center justify-center shrink-0';
+          icon.classList.remove('hidden');
+        } else {
+          circle.className = 'w-6 h-6 rounded-full border-2 border-outline-input bg-surface-card inline-flex items-center justify-center shrink-0';
+          icon.classList.add('hidden');
+        }
+      }
+
+      friendRows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          var isChecked = row.getAttribute('aria-pressed') === 'true';
+          setRowChecked(row, !isChecked);
+          updateCount();
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        planNameInput.value = 'Saturday night out';
+        minInput.value = 300;
+        maxInput.value = 600;
+        updateBudget.call(minInput);
+        friendRows.forEach(function (row, idx) {
+          setRowChecked(row, idx < 3);
+        });
+        updateCount();
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyLabel.textContent = 'Link copied!';
+        setTimeout(function () {
+          copyLabel.textContent = 'Copy invite link';
+        }, 1800);
+      });
+    })();
+  </script>
+
+
+</body></html>

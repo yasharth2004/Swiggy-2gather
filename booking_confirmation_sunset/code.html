@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Booking Confirmation (Sunset)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'peach-tint': '#FFEDE3',
+            'mint-pill': '#ECFDF5',
+            'emerald-text': '#0E7C52',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunset-mesh-header {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 82, 0, 0.16) 0%, rgba(255, 82, 0, 0) 54%),
+        radial-gradient(circle at 88% 10%, rgba(252, 128, 25, 0.20) 0%, rgba(252, 128, 25, 0) 52%),
+        radial-gradient(circle at 52% 24%, rgba(255, 237, 227, 0.65) 0%, rgba(255, 237, 227, 0) 58%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 48%, #F8F8FA 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto sunset-mesh-header relative flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Celebration Header -->
+    <header class="px-page-margin pt-xl pb-section-gap flex flex-col items-center text-center gap-sm">
+      <div class="w-14 h-14 rounded-full bg-mint-pill border border-emerald-text/20 shadow-[0_0_24px_rgba(16,185,129,0.28)] inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px] text-emerald-text" aria-hidden="true">check_circle</span>
+      </div>
+
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+        Spot locked! You&#39;re going
+      </h1>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+        Booking ID #GTH-8492 · Paid ₹449 via UPI
+      </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-section-gap px-page-margin">
+
+      <!-- 2. Digital Group Ticket Card -->
+      <section aria-label="Digital group ticket" class="w-full rounded-card bg-surface-card border border-outline-subtle shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col overflow-hidden">
+        <!-- Top Ticket Info -->
+        <div class="p-page-margin flex flex-col gap-xs">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-text font-label text-label-sm">
+              Scenes · General entry
+            </span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface pt-xs">
+            Indie Live Music Night
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Sat, 19 Dec · 7:30 PM · Indiranagar Social
+          </p>
+        </div>
+
+        <!-- Perforated Dashed Divider with Left/Right Semi-circle Cutouts -->
+        <div class="relative flex items-center py-xs">
+          <span class="w-4 h-4 rounded-full bg-surface border border-outline-subtle -ml-2 shrink-0" aria-hidden="true"></span>
+          <div class="flex-1 border-t-2 border-dashed border-outline-subtle mx-xs"></div>
+          <span class="w-4 h-4 rounded-full bg-surface border border-outline-subtle -mr-2 shrink-0" aria-hidden="true"></span>
+        </div>
+
+        <!-- Center Scannable QR Code -->
+        <div class="px-page-margin py-section-gap flex flex-col items-center gap-sm">
+          <div class="p-section-gap rounded-input bg-surface-card border border-outline-subtle">
+            <svg width="104" height="104" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ticket QR code">
+              <rect width="25" height="25" fill="#FFFFFF"></rect>
+              <!-- Top-left finder -->
+              <rect x="1" y="1" width="7" height="7" fill="#111827"></rect>
+              <rect x="2" y="2" width="5" height="5" fill="#FFFFFF"></rect>
+              <rect x="3" y="3" width="3" height="3" fill="#111827"></rect>
+              <!-- Top-right finder -->
+              <rect x="17" y="1" width="7" height="7" fill="#111827"></rect>
+              <rect x="18" y="2" width="5" height="5" fill="#FFFFFF"></rect>
+              <rect x="19" y="3" width="3" height="3" fill="#111827"></rect>
+              <!-- Bottom-left finder -->
+              <rect x="1" y="17" width="7" height="7" fill="#111827"></rect>
+              <rect x="2" y="18" width="5" height="5" fill="#FFFFFF"></rect>
+              <rect x="3" y="19" width="3" height="3" fill="#111827"></rect>
+              <!-- Data modules -->
+              <rect x="9" y="1" width="2" height="2" fill="#111827"></rect>
+              <rect x="12" y="1" width="1" height="3" fill="#111827"></rect>
+              <rect x="14" y="2" width="2" height="2" fill="#111827"></rect>
+              <rect x="9" y="4" width="2" height="2" fill="#111827"></rect>
+              <rect x="13" y="5" width="3" height="1" fill="#111827"></rect>
+              <rect x="10" y="7" width="2" height="2" fill="#111827"></rect>
+              <rect x="13" y="7" width="2" height="2" fill="#111827"></rect>
+              <rect x="1" y="9" width="2" height="2" fill="#111827"></rect>
+              <rect x="4" y="10" width="3" height="2" fill="#111827"></rect>
+              <rect x="8" y="9" width="2" height="3" fill="#111827"></rect>
+              <rect x="11" y="10" width="3" height="2" fill="#111827"></rect>
+              <rect x="15" y="9" width="2" height="2" fill="#111827"></rect>
+              <rect x="19" y="9" width="3" height="2" fill="#111827"></rect>
+              <rect x="23" y="10" width="1" height="3" fill="#111827"></rect>
+              <rect x="2" y="13" width="2" height="2" fill="#111827"></rect>
+              <rect x="5" y="13" width="2" height="3" fill="#111827"></rect>
+              <rect x="9" y="13" width="3" height="2" fill="#111827"></rect>
+              <rect x="13" y="13" width="2" height="2" fill="#111827"></rect>
+              <rect x="16" y="12" width="2" height="3" fill="#111827"></rect>
+              <rect x="19" y="13" width="3" height="2" fill="#111827"></rect>
+              <rect x="9" y="16" width="2" height="2" fill="#111827"></rect>
+              <rect x="12" y="16" width="3" height="2" fill="#111827"></rect>
+              <rect x="16" y="16" width="3" height="3" fill="#111827"></rect>
+              <rect x="20" y="16" width="2" height="2" fill="#111827"></rect>
+              <rect x="23" y="17" width="1" height="2" fill="#111827"></rect>
+              <rect x="10" y="19" width="2" height="2" fill="#111827"></rect>
+              <rect x="13" y="20" width="2" height="3" fill="#111827"></rect>
+              <rect x="16" y="20" width="2" height="2" fill="#111827"></rect>
+              <rect x="19" y="19" width="3" height="2" fill="#111827"></rect>
+              <rect x="22" y="21" width="2" height="3" fill="#111827"></rect>
+              <rect x="9" y="22" width="3" height="2" fill="#111827"></rect>
+              <rect x="16" y="23" width="4" height="1" fill="#111827"></rect>
+            </svg>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Scan at venue entry
+          </span>
+        </div>
+
+        <!-- Bottom Group Status Strip -->
+        <div class="bg-surface/60 border-t border-outline-subtle px-page-margin py-section-gap flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+              <img src="images/image_1.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+              <img src="images/image_2.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+              <img src="images/image_3.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+              <img src="images/image_4.png" alt class="w-6 h-6 rounded-full object-cover ring-2 ring-surface-card">
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              3/4 paid · Waiting on Kabir
+            </span>
+          </div>
+
+          <button id="nudge-kabir-btn" type="button" class="font-label text-label-sm text-coral-text hover:underline shrink-0">
+            Nudge
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Dineout Cross-Sell Section -->
+      <section aria-label="Dineout cross-sell" class="flex flex-col gap-sm pt-xs">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface font-semibold">
+            Grab dinner before the show?
+          </h2>
+          <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-text font-label text-label-sm shrink-0">
+            Nearby Dineout
+          </span>
+        </header>
+
+        <article class="w-full rounded-card bg-surface-card border border-outline-subtle p-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-section-gap">
+          <div class="flex items-center gap-section-gap">
+            <img src="images/image_5.png" alt="Toit Brewpub warm-lit rooftop dining" class="w-20 h-20 rounded-input object-cover shrink-0 bg-surface">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+                  Toit Brewpub
+                </h3>
+                <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-rose font-bold font-label text-label-sm tabular-nums shrink-0">
+                  88% group match
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                350m away · Table for 4 at 6:00 PM · ₹600/person
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline-subtle">
+            <button id="add-dinner-btn" type="button" class="rounded-full bg-coral-rose px-page-margin py-sm text-white font-bold font-label text-label-lg shadow-[0_4px_12px_rgba(255,82,0,0.25)] transition-transform duration-150 active:scale-95">
+              Add dinner to plan
+            </button>
+
+            <a href="../explore-sunset/ExploreSunset.html" class="font-label text-label-lg text-coral-text hover:underline px-sm py-xs shrink-0">
+              View 2 more
+            </a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- 4. Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-card/95 backdrop-blur-md border-t border-outline-subtle px-page-margin py-section-gap shadow-[0_-8px_24px_rgba(0,0,0,0.04)] grid grid-cols-2 gap-sm">
+      <a href="../plan-room-sunset/PlanRoomSunset.html" class="inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-subtle px-section-gap py-section-gap text-on-surface font-title text-title-sm transition-colors duration-150 hover:bg-surface active:scale-[0.98]">
+        Back to plan room
+      </a>
+
+      <button id="share-pass-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-coral-rose px-section-gap py-section-gap text-white font-bold font-title text-title-sm shadow-[0_6px_18px_rgba(255,82,0,0.28)] transition-transform duration-150 active:scale-[0.98]">
+        Share pass
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var nudgeBtn = document.getElementById('nudge-kabir-btn');
+      if (nudgeBtn) {
+        nudgeBtn.addEventListener('click', function () {
+          nudgeBtn.textContent = 'Nudged ✓';
+          setTimeout(function () {
+            nudgeBtn.textContent = 'Nudge';
+          }, 1800);
+        });
+      }
+
+      var addDinnerBtn = document.getElementById('add-dinner-btn');
+      if (addDinnerBtn) {
+        addDinnerBtn.addEventListener('click', function () {
+          addDinnerBtn.textContent = 'Added to plan ✓';
+        });
+      }
+
+      var shareBtn = document.getElementById('share-pass-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          shareBtn.textContent = 'Pass copied ✓';
+          setTimeout(function () {
+            shareBtn.textContent = 'Share pass';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

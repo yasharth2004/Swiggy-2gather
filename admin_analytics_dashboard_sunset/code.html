@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Business Intelligence Dashboard (Sunset)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'peach-tint': '#FFEDE3',
+            'peach-bar': '#FFE4CC',
+            'mint-pill': '#ECFDF5',
+            'emerald-text': '#0E7C52',
+            'emerald-dot': '#1BA672',
+            'amber-pill': '#FEF3C7',
+            'amber-text': '#92400E',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunset-header-wash {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 82, 0, 0.14) 0%, rgba(255, 82, 0, 0) 45%),
+        radial-gradient(circle at 90% 0%, rgba(252, 128, 25, 0.18) 0%, rgba(252, 128, 25, 0) 42%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 100%);
+    }
+    .gbv-highlight {
+      background: linear-gradient(135deg, rgba(255, 82, 0, 0.08) 0%, rgba(252, 128, 25, 0.15) 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Navigation Header -->
+    <header class="w-full sunset-header-wash border-b border-outline-subtle">
+      <div class="max-w-[1440px] mx-auto px-xl py-page-margin flex flex-wrap items-center justify-between gap-page-margin">
+        <!-- Left: Logo + Subtitle -->
+        <div class="flex items-center gap-section-gap shrink-0">
+          <div class="w-10 h-10 rounded-input bg-coral-rose shadow-[0_4px_12px_rgba(255,82,0,0.22)] inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px] text-white" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Gather</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Business intelligence</span>
+          </div>
+        </div>
+
+        <!-- Center: Horizontal Nav Pills -->
+        <nav aria-label="Dashboard sections" class="flex items-center gap-sm bg-surface-card/80 backdrop-blur-md border border-outline-subtle rounded-full p-xs shadow-sm">
+          <button type="button" data-nav-pill="overview" class="dash-nav-pill rounded-full bg-coral-rose px-page-margin py-sm text-white font-label text-label-lg font-bold shadow-[0_4px_12px_rgba(255,82,0,0.22)] transition-colors duration-150">
+            Overview
+          </button>
+          <button type="button" data-nav-pill="funnel" class="dash-nav-pill rounded-full px-page-margin py-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-150">
+            Conversion funnel
+          </button>
+          <button type="button" data-nav-pill="momentum" class="dash-nav-pill rounded-full px-page-margin py-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-150">
+            Momentum Engine
+          </button>
+          <button type="button" data-nav-pill="crossplatform" class="dash-nav-pill rounded-full px-page-margin py-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-150">
+            Cross-platform
+          </button>
+        </nav>
+
+        <!-- Right: Demo Badge, Date Selector, Admin Avatar -->
+        <div class="flex items-center gap-section-gap shrink-0">
+          <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs text-amber-text font-label text-label-sm">
+            Simulated demo data
+          </span>
+
+          <button type="button" class="inline-flex items-center gap-xs rounded-full bg-surface-card border border-outline-subtle px-section-gap py-sm text-on-surface font-label text-label-sm shadow-sm hover:bg-surface">
+            <span class="material-symbols-outlined text-title-sm text-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span>Last 30 days</span>
+            <span class="material-symbols-outlined text-title-sm text-on-surface-variant" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+
+          <img src="images/image_1.png" alt="Admin profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-card shadow-sm">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="max-w-[1440px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <!-- 2. Top KPI Row (4 Equal-Width Elevated White Cards) -->
+      <section aria-label="Key performance indicators" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-xl">
+        <!-- KPI 1 -->
+        <article class="rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Plans created</span>
+            <span class="inline-flex items-center rounded-full bg-mint-pill px-sm py-xs text-emerald-text font-label text-label-sm tabular-nums">
+              +18%
+            </span>
+          </div>
+          <div data-design-text-token="display-md" class="font-headline text-display-md text-on-surface tabular-nums">500</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">vs. 424 prior 30 days</span>
+        </article>
+
+        <!-- KPI 2 -->
+        <article class="rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Plan conversion rate</span>
+          <div data-design-text-token="display-md" class="font-headline text-display-md text-on-surface tabular-nums">70%</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-emerald-text font-semibold tabular-nums">350 confirmed bookings</span>
+        </article>
+
+        <!-- KPI 3 -->
+        <article class="rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Avg. group size</span>
+          <div data-design-text-token="display-md" class="font-headline text-display-md text-on-surface tabular-nums">4.2</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">participants per plan</span>
+        </article>
+
+        <!-- KPI 4 -->
+        <article class="rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Stalled plans recovered</span>
+            <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-text font-label text-label-sm">
+              Momentum Engine
+            </span>
+          </div>
+          <div data-design-text-token="display-md" class="font-headline text-display-md text-on-surface tabular-nums">75</div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">62.5% recovery success rate</span>
+        </article>
+      </section>
+
+      <!-- 3. Main Analytics Grid (60% Left / 40% Right) -->
+      <section aria-label="Core analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+
+        <!-- Left Card (60% -> 7 cols): Group Booking Conversion Funnel -->
+        <article class="lg:col-span-7 rounded-card bg-surface-card border border-outline-subtle p-xl shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-lg">
+          <header class="flex items-center justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Group booking conversion funnel
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                End-to-end progression from discovery to locked group payment
+              </p>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm tabular-nums shrink-0">
+              +5% lift vs baseline
+            </span>
+          </header>
+
+          <!-- Horizontal Funnel Bar Chart -->
+          <div class="flex flex-col gap-lg pt-sm">
+            <!-- Stage 1 -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">1. Experience discovered</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">1,240 <span class="text-on-surface-variant font-normal">(100%)</span></span>
+              </div>
+              <div class="w-full h-7 rounded-full bg-surface border border-outline-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-coral-rose to-warm-orange" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">2. Shared plan created</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">500 <span class="text-on-surface-variant font-normal">(40.3%)</span></span>
+              </div>
+              <div class="w-full h-7 rounded-full bg-surface border border-outline-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-coral-rose to-warm-orange" style="width: 40.3%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">3. Poll / decision completed</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">410 <span class="text-on-surface-variant font-normal">(82% of plans)</span></span>
+              </div>
+              <div class="w-full h-7 rounded-full bg-surface border border-outline-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-coral-rose to-warm-orange" style="width: 33.1%;"></div>
+              </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">4. Group booking confirmed</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-emerald-text tabular-nums">350 <span class="text-emerald-text font-medium">(70% conversion)</span></span>
+              </div>
+              <div class="w-full h-7 rounded-full bg-surface border border-outline-subtle overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-coral-rose to-warm-orange" style="width: 28.2%;"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Card (40% -> 5 cols): Cross-Platform & Revenue Impact -->
+        <article class="lg:col-span-5 rounded-card bg-surface-card border border-outline-subtle p-xl shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col justify-between gap-lg">
+          <header>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Cross-platform &amp; revenue impact
+            </h2>
+          </header>
+
+          <!-- Top Highlight Box -->
+          <div class="rounded-card gbv-highlight border border-coral-rose/20 p-lg flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-coral-text">
+              Simulated incremental GBV
+            </span>
+            <div data-design-text-token="display-md" class="font-headline text-display-md text-on-surface tabular-nums">
+              +₹7.5 Lakh
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              Conversion lift: 30% → 35% (₹1,500 avg. booking)
+            </p>
+          </div>
+
+          <!-- Donut / Segmented Breakdown -->
+          <div class="flex flex-col gap-section-gap">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">
+              Dineout + Scenes cross-platform plans
+            </h3>
+
+            <div class="flex items-center gap-lg">
+              <!-- SVG Donut Chart (120/350 = 34.3% Dual-Booking) -->
+              <div class="relative w-28 h-28 shrink-0">
+                <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90" role="img" aria-label="34 percent dual booking plans">
+                  <defs>
+                    <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#FF5200"></stop>
+                      <stop offset="100%" stop-color="#FC8019"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="#FFEDE3" stroke-width="4.5"></circle>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="url(#donutGrad)" stroke-width="4.5" stroke-dasharray="30.2 88" stroke-linecap="round"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums">34%</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Dual</span>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex flex-col gap-sm flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-r from-coral-rose to-warm-orange shrink-0"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Dual-booking plans</span>
+                  </div>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">120</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pl-5">
+                  Event → nearby dinner cross-sell
+                </p>
+
+                <div class="flex items-center justify-between gap-sm pt-xs">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-3 h-3 rounded-full bg-peach-bar shrink-0"></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Single-category plans</span>
+                  </div>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">230</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Bottom Section: Live Plan Momentum Interventions Table -->
+      <section aria-label="Live plan momentum interventions" class="rounded-card bg-surface-card border border-outline-subtle shadow-[0_8px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+        <header class="px-xl py-lg border-b border-outline-subtle flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Live plan momentum interventions
+          </h2>
+          <div class="inline-flex items-center gap-sm rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-dot" aria-hidden="true"></span>
+            <span>Auto-intervention active</span>
+          </div>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle bg-surface/60">
+                <th scope="col" class="px-xl py-section-gap font-label text-label-sm text-on-surface-variant tracking-wider">Plan name</th>
+                <th scope="col" class="px-xl py-section-gap font-label text-label-sm text-on-surface-variant tracking-wider">Detected signal</th>
+                <th scope="col" class="px-xl py-section-gap font-label text-label-sm text-on-surface-variant tracking-wider">Recommended action</th>
+                <th scope="col" class="px-xl py-section-gap font-label text-label-sm text-on-surface-variant tracking-wider">Outcome</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-subtle">
+              <tr class="hover:bg-surface/40 transition-colors">
+                <td class="px-xl py-page-margin font-title text-title-sm text-on-surface tabular-nums">Saturday night out (4)</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface-variant tabular-nums">12h inactive · 1 pending</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface">Contextual nudge sent</td>
+                <td class="px-xl py-page-margin">
+                  <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm">
+                    Recovered · booked
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface/40 transition-colors">
+                <td class="px-xl py-page-margin font-title text-title-sm text-on-surface tabular-nums">Friday comedy &amp; drinks (5)</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface-variant tabular-nums">Budget mismatch (&gt;₹600)</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface">2 affordable spots suggested</td>
+                <td class="px-xl py-page-margin">
+                  <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm">
+                    Recovered · booked
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface/40 transition-colors">
+                <td class="px-xl py-page-margin font-title text-title-sm text-on-surface tabular-nums">Indiranagar rooftop (6)</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface-variant">Poll tie · no winner</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface tabular-nums">89% match highlighted</td>
+                <td class="px-xl py-page-margin">
+                  <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm">
+                    Confirmed
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface/40 transition-colors">
+                <td class="px-xl py-page-margin font-title text-title-sm text-on-surface tabular-nums">Sunday acoustic night (3)</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface-variant tabular-nums">Inventory low (&lt;5 seats)</td>
+                <td class="px-xl py-page-margin font-body text-body-md text-on-surface">Urgency alert sent</td>
+                <td class="px-xl py-page-margin">
+                  <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs text-amber-text font-label text-label-sm">
+                    In progress
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var pills = document.querySelectorAll('.dash-nav-pill');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) {
+            if (p === pill) {
+              p.className = 'dash-nav-pill rounded-full bg-coral-rose px-page-margin py-sm text-white font-label text-label-lg font-bold shadow-[0_4px_12px_rgba(255,82,0,0.22)] transition-colors duration-150';
+            } else {
+              p.className = 'dash-nav-pill rounded-full px-page-margin py-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-150';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

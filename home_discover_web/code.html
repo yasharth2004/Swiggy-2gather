@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Home / Discover (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'swiggy-orange': '#FF5200',
+            'swiggy-orange-light': '#F58B55',
+            'swiggy-orange-text': '#B83600',
+            'swiggy-salt': '#FFEDE3',
+            'soft-peach': '#FAD2BB',
+            'peach-wash': '#FDF5EE',
+            'dineout-green': '#104F3A',
+            'mint-bg': '#E6F9F3',
+            'mint-accent': '#58DBB6',
+            'surface': '#F8F9FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#282C3F',
+            'on-surface-variant': '#686B78',
+            'outline-subtle': '#E9E9EB',
+            'emerald-dot': '#1BA672',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .swiggy-ambient-header {
+      background:
+        linear-gradient(135deg, rgba(250, 210, 187, 0.55) 0%, rgba(255, 237, 227, 0.65) 45%, rgba(255, 255, 255, 0.85) 100%) top / 100% 240px no-repeat,
+        linear-gradient(180deg, #FDF5EE 0%, #F8F9FA 28%, #F8F9FA 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full swiggy-ambient-header flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Web Top Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full bg-gradient-to-r from-soft-peach/50 via-swiggy-salt/65 to-surface-card/90 backdrop-blur-md border-b border-outline-subtle">
+      <div class="max-w-[1280px] mx-auto px-xl py-section-gap flex items-center justify-between gap-lg">
+        <!-- Brand + Location -->
+        <div class="flex items-center gap-lg shrink-0">
+          <a href="../home-discover-web/HomeDiscoverWeb.html" class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-input bg-gradient-to-br from-swiggy-orange to-swiggy-orange-light shadow-[0_4px_12px_rgba(255,82,0,0.22)] inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px] text-white" aria-hidden="true">hub</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Gather</span>
+          </a>
+
+          <button type="button" class="flex items-center gap-xs rounded-full bg-surface-card border border-outline-subtle px-section-gap py-xs transition-colors hover:bg-swiggy-salt/60" aria-label="Change location, Indiranagar, Bengaluru">
+            <span class="material-symbols-outlined text-swiggy-orange text-title-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Indiranagar, Bengaluru</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+        </div>
+
+        <!-- Primary Web Navigation -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-sm bg-surface-card/90 border border-outline-subtle rounded-full p-xs">
+          <a href="../home-discover-web/HomeDiscoverWeb.html" aria-current="page" class="inline-flex items-center gap-xs rounded-full bg-swiggy-orange px-page-margin py-xs text-white font-label text-label-lg font-bold shadow-[0_4px_12px_rgba(255,82,0,0.20)]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="../explore-web/ExploreWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../plan-room-web/PlanRoomWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="relative inline-flex">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+              <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-swiggy-orange"></span>
+            </span>
+            <span>Plans</span>
+          </a>
+          <a href="../profile-loop-web/ProfileLoopWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <!-- Status Toggle + Avatar -->
+        <div class="flex items-center gap-section-gap shrink-0">
+          <button id="status-toggle" type="button" aria-pressed="true" class="inline-flex items-center gap-sm rounded-full bg-surface-card border border-outline-subtle px-section-gap py-xs text-on-surface shadow-sm hover:bg-peach-wash">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-dot shrink-0" aria-hidden="true"></span>
+            <span id="status-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Down for tonight</span>
+          </button>
+          <img src="images/image_1.png" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-card shadow-sm">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Web Content -->
+    <main class="max-w-[1280px] w-full mx-auto px-xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- Left Column (7 cols): Friends Free + Active Plans + Friends' Activity -->
+      <div class="lg:col-span-7 flex flex-col gap-xl">
+
+        <!-- Friends Free Tonight -->
+        <section aria-labelledby="friends-free-heading" class="flex flex-col gap-section-gap">
+          <div class="flex items-center justify-between gap-sm">
+            <h1 id="friends-free-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Friends free tonight</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4 friends available in Indiranagar</span>
+          </div>
+          <div class="grid grid-cols-4 gap-page-margin rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+            <button type="button" class="flex flex-col items-center gap-sm group">
+              <div class="w-16 h-16 rounded-full p-xs bg-gradient-to-tr from-swiggy-orange to-swiggy-orange-light shadow-[0_4px_12px_rgba(255,82,0,0.20)] transition-transform group-hover:scale-105">
+                <img src="images/image_1.png" alt="Rahul" class="w-full h-full rounded-full object-cover ring-2 ring-surface-card">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Rahul · Music</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-sm group">
+              <div class="w-16 h-16 rounded-full p-xs bg-gradient-to-tr from-swiggy-orange to-swiggy-orange-light shadow-[0_4px_12px_rgba(255,82,0,0.20)] transition-transform group-hover:scale-105">
+                <img src="images/image_2.png" alt="Ananya" class="w-full h-full rounded-full object-cover ring-2 ring-surface-card">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Ananya · Dinner</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-sm group">
+              <div class="w-16 h-16 rounded-full p-xs bg-gradient-to-tr from-swiggy-orange to-swiggy-orange-light shadow-[0_4px_12px_rgba(255,82,0,0.20)] transition-transform group-hover:scale-105">
+                <img src="images/image_3.png" alt="Kabir" class="w-full h-full rounded-full object-cover ring-2 ring-surface-card">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Kabir · Free</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-sm group">
+              <div class="w-16 h-16 rounded-full p-xs bg-gradient-to-tr from-swiggy-orange to-swiggy-orange-light shadow-[0_4px_12px_rgba(255,82,0,0.20)] transition-transform group-hover:scale-105">
+                <img src="images/image_4.png" alt="Sneha" class="w-full h-full rounded-full object-cover ring-2 ring-surface-card">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Sneha · Comedy</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Active Plans -->
+        <section aria-labelledby="active-plans-heading" class="flex flex-col gap-section-gap">
+          <div class="flex items-center gap-sm">
+            <h2 id="active-plans-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Active plans</h2>
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-swiggy-salt text-swiggy-orange-text font-label text-label-sm font-bold tabular-nums">2</span>
+          </div>
+
+          <a href="../plan-room-web/PlanRoomWeb.html" class="flex items-center justify-between gap-page-margin w-full rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] transition-shadow">
+            <div class="flex flex-col gap-sm min-w-0">
+              <div class="flex flex-wrap items-center gap-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Saturday night out</h3>
+                <span class="inline-flex items-center rounded-full bg-gradient-to-r from-swiggy-salt to-soft-peach border border-swiggy-orange/30 px-sm py-xs text-on-surface font-label text-label-sm">
+                  Voting ends in 2h
+                </span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                  <img src="images/image_1.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_2.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_3.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_4.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3/4 interested · Live music night</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-md shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </section>
+
+        <!-- Friends' Activity -->
+        <section aria-labelledby="friends-activity-heading" class="flex flex-col gap-section-gap">
+          <h2 id="friends-activity-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Friends&#39; activity</h2>
+          <article class="flex items-center justify-between gap-page-margin w-full rounded-card bg-surface-card border border-outline-subtle p-lg shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+            <div class="flex items-center gap-section-gap min-w-0">
+              <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                <img src="images/image_1.png" alt class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+                <img src="images/image_3.png" alt class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+                <img src="images/image_5.png" alt class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Rahul &amp; 2 others saved <strong class="font-title text-title-sm">Live Music Night</strong> at Indiranagar Social
+              </p>
+            </div>
+            <a href="../create-shared-plan-web/CreateSharedPlanWeb.html" class="inline-flex items-center justify-center rounded-full bg-swiggy-orange px-lg py-sm text-white font-label text-label-lg font-bold shrink-0 shadow-[0_4px_12px_rgba(255,82,0,0.24)] hover:opacity-95">
+              Start plan
+            </a>
+          </article>
+        </section>
+
+      </div>
+
+      <!-- Right Column (5 cols): Suggested for Your Group -->
+      <aside class="lg:col-span-5 flex flex-col gap-section-gap">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Suggested for your group</h2>
+          <a href="../explore-web/ExploreWeb.html" class="font-label text-label-lg font-bold text-swiggy-orange-text hover:underline">View all</a>
+        </div>
+
+        <article class="w-full overflow-hidden rounded-card bg-surface-card border border-outline-subtle shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+          <div class="relative w-full h-64 bg-surface">
+            <img src="images/image_6.png" alt="Atmospheric rooftop live music night with string lights" class="w-full h-full object-cover">
+            <span class="absolute top-page-margin left-page-margin inline-flex items-center rounded-full bg-surface-card/95 backdrop-blur-md px-section-gap py-xs text-on-surface font-label text-label-sm shadow-sm">
+              Scenes
+            </span>
+            <span class="absolute top-page-margin right-page-margin inline-flex items-center rounded-full bg-swiggy-salt border border-swiggy-orange/20 px-section-gap py-xs text-swiggy-orange font-bold font-label text-label-sm shadow-sm tabular-nums">
+              89% group match
+            </span>
+          </div>
+
+          <div class="p-lg flex flex-col gap-page-margin">
+            <header class="flex flex-col gap-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Indie Live Music Night</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Sat, 7:30 PM · 1.2 km · ₹499/person</p>
+            </header>
+
+            <footer class="flex items-center justify-between gap-sm pt-xs border-t border-outline-subtle">
+              <div class="flex items-center gap-sm">
+                <div class="flex items-center -space-x-2 shrink-0" aria-hidden="true">
+                  <img src="images/image_1.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_4.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_5.png" alt class="w-7 h-7 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3 friends interested</span>
+              </div>
+
+              <a href="../create-shared-plan-web/CreateSharedPlanWeb.html" class="inline-flex items-center justify-center rounded-full bg-swiggy-orange px-xl py-sm text-white font-label text-label-lg font-bold shadow-[0_4px_12px_rgba(255,82,0,0.24)] hover:opacity-95">
+                Plan
+              </a>
+            </footer>
+          </div>
+        </article>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('status-toggle');
+      const dot = document.getElementById('status-dot');
+      const label = document.getElementById('status-label');
+      if (!toggle || !dot || !label) return;
+      toggle.addEventListener('click', function () {
+        const active = toggle.getAttribute('aria-pressed') === 'true';
+        const next = !active;
+        toggle.setAttribute('aria-pressed', String(next));
+        if (next) {
+          dot.classList.remove('bg-on-surface-variant');
+          dot.classList.add('bg-emerald-dot');
+          label.textContent = 'Down for tonight';
+        } else {
+          dot.classList.remove('bg-emerald-dot');
+          dot.classList.add('bg-on-surface-variant');
+          label.textContent = 'Busy tonight';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

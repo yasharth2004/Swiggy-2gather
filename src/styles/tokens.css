@@ -1,0 +1,118 @@
+:root {
+  /* Brand & Accent Colors (Sunset / Swiggy Dineout palette) */
+  --color-primary: #ff5200;
+  --color-primary-hover: #e04800;
+  --color-warm-orange: #fc8019;
+  --color-sunny-peach: #ffa700;
+  --color-primary-text: #8c2800;
+  --color-primary-soft: #fff1e6;
+  --color-peach-tint: #ffede3;
+  --color-peach-wash: #fdf5ee;
+  --color-peach-border: #fad2bb;
+
+  /* Semantic Status Colors */
+  --color-emerald: #1ba672;
+  --color-emerald-text: #0e7c52;
+  --color-emerald-deep: #104f3a;
+  --color-mint-bg: #ecfdf5;
+  --color-amber: #f59e0b;
+  --color-amber-bg: #fef3c7;
+  --color-amber-text: #92400e;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-text: #991b1b;
+
+  /* Neutrals */
+  --color-surface: #f8f8fa;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f1f2f6;
+  --color-on-surface: #1b0d0b;
+  --color-on-surface-secondary: #535665;
+  --color-on-surface-muted: #686b78;
+  --color-outline: #e9e9eb;
+  --color-outline-warm: #e2c9b8;
+  --color-outline-brand: rgba(255, 82, 0, 0.16);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #ff5200 0%, #fc8019 100%);
+  --gradient-avatar-ring: linear-gradient(45deg, #ff5200 0%, #fc8019 100%);
+  --gradient-warning-pill: linear-gradient(90deg, rgba(255, 82, 0, 0.14) 0%, rgba(255, 167, 0, 0.28) 100%);
+  --gradient-sunset-header:
+    radial-gradient(circle at 12% 10%, rgba(255, 82, 0, 0.15) 0%, rgba(255, 82, 0, 0) 56%),
+    radial-gradient(circle at 88% 12%, rgba(252, 128, 25, 0.19) 0%, rgba(252, 128, 25, 0) 54%),
+    linear-gradient(180deg, #ffede3 0%, #f8f8fa 100%);
+  --gradient-card-tint:
+    radial-gradient(circle at 8% 15%, rgba(255, 82, 0, 0.055) 0%, rgba(255, 82, 0, 0) 52%),
+    radial-gradient(circle at 92% 85%, rgba(252, 128, 25, 0.085) 0%, rgba(252, 128, 25, 0) 52%),
+    #ffffff;
+  --gradient-skeleton: linear-gradient(
+    90deg,
+    #f1f2f6 0%,
+    #f9f5f2 45%,
+    #f1f2f6 90%
+  );
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-display-md: 2rem;      /* 32px */
+  --text-headline-lg: 1.375rem; /* 22px */
+  --text-headline-md: 1.125rem; /* 18px */
+  --text-title-md: 1rem;        /* 16px */
+  --text-title-sm: 0.875rem;    /* 14px */
+  --text-body-md: 0.875rem;     /* 14px */
+  --text-body-sm: 0.75rem;      /* 12px */
+  --text-label-lg: 0.8125rem;   /* 13px */
+  --text-label-sm: 0.75rem;     /* 12px */
+
+  /* Spacing (4px base grid) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+
+  /* Layout Bounds */
+  --container-max: 1280px;
+  --container-admin-max: 1440px;
+  --container-mobile-max: 390px;
+  --header-height: 68px;
+  --bottom-nav-height: 68px;
+  --sidebar-width: 248px;
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-input: 14px;
+  --radius-card: 20px;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-card: 0 2px 10px rgba(27, 13, 11, 0.04);
+  --shadow-card-lg: 0 8px 24px rgba(0, 0, 0, 0.05);
+  --shadow-brand: 0 4px 12px rgba(255, 82, 0, 0.24);
+  --shadow-pill: 0 4px 14px rgba(0, 0, 0, 0.05);
+  --shadow-overlay: 0 20px 50px rgba(27, 13, 11, 0.18);
+  --shadow-toast: 0 12px 32px rgba(27, 13, 11, 0.16);
+  --shadow-avatar-ring: 0 4px 12px rgba(255, 94, 126, 0.2);
+
+  /* Backdrop */
+  --backdrop-color: rgba(27, 13, 11, 0.42);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 280ms;
+
+  /* Z-index Scale */
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-bottom-nav: 40;
+  --z-sidebar: 45;
+  --z-overlay: 60;
+  --z-toast: 80;
+}

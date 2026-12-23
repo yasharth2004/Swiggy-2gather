@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Plan Room (Sunset)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'peach-tint': '#FFEDE3',
+            'mint-pill': '#ECFDF5',
+            'emerald-text': '#0E7C52',
+            'emerald-dot': '#1BA672',
+            'amber-pill': '#FFEDE3',
+            'amber-text': '#8C2800',
+            'amber-dot': '#FC8019',
+            'bubble-gray': '#F1F1F6',
+            'bubble-peach': '#FFEDE3',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+          },
+          borderRadius: {
+            'card': '20px',
+            'bubble': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sunset-mesh-header {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 82, 0, 0.16) 0%, rgba(255, 82, 0, 0) 54%),
+        radial-gradient(circle at 88% 10%, rgba(252, 128, 25, 0.20) 0%, rgba(252, 128, 25, 0) 52%),
+        radial-gradient(circle at 52% 24%, rgba(255, 237, 227, 0.65) 0%, rgba(255, 237, 227, 0) 58%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 48%, #F8F8FA 100%);
+    }
+    .momentum-banner {
+      background: linear-gradient(135deg, #FFF5EE 0%, #FFEDE3 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto sunset-mesh-header relative flex flex-col pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Sticky Plan Header -->
+    <header class="sticky top-0 z-20 px-page-margin pt-lg pb-section-gap backdrop-blur-md">
+      <!-- Top Row -->
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../home-discover-sunset/HomeDiscoverSunset.html" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card text-on-surface shadow-[0_4px_14px_rgba(0,0,0,0.05)] transition-transform duration-150 ease-out active:scale-95 shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex flex-col items-center min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-center">
+            Saturday night out
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Sat, 19 Dec · 7:30 PM
+          </p>
+        </div>
+
+        <span class="inline-flex items-center rounded-full bg-surface-card/85 backdrop-blur-md border border-surface-card px-section-gap py-xs text-coral-text font-label text-label-sm shadow-sm shrink-0">
+          Planning
+        </span>
+      </div>
+
+      <!-- Member RSVP Strip -->
+      <div class="mt-section-gap flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="flex items-center gap-xs shrink-0">
+            <div class="relative">
+              <img src="images/image_1.png" alt="Rahul" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-dot ring-2 ring-surface-card" aria-label="Confirmed"></span>
+            </div>
+            <div class="relative">
+              <img src="images/image_2.png" alt="Ananya" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-dot ring-2 ring-surface-card" aria-label="Confirmed"></span>
+            </div>
+            <div class="relative">
+              <img src="images/image_3.png" alt="Sneha" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-dot ring-2 ring-surface-card" aria-label="Confirmed"></span>
+            </div>
+            <div class="relative">
+              <img src="images/image_4.png" alt="Kabir" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-card">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-amber-dot ring-2 ring-surface-card" aria-label="Pending"></span>
+            </div>
+          </div>
+
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            3/4 ready · 1 pending
+          </span>
+        </div>
+
+        <button type="button" class="inline-flex items-center rounded-full bg-surface-card/90 border border-outline-subtle px-section-gap py-xs text-coral-text font-label text-label-sm shadow-sm transition-transform duration-150 active:scale-95 shrink-0">
+          + Invite
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex flex-col gap-section-gap px-page-margin">
+
+      <!-- 2. Plan Momentum Intelligence Banner -->
+      <section aria-label="Plan momentum" class="w-full rounded-card momentum-banner border border-warm-orange/40 p-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="w-9 h-9 rounded-full bg-warm-orange/20 inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-coral-text" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Plan momentum</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Inactive for 12h · Kabir hasn&#39;t responded yet.
+            </p>
+          </div>
+        </div>
+
+        <button id="nudge-btn" type="button" class="shrink-0 rounded-full bg-coral-rose px-section-gap py-sm text-white font-label text-label-sm font-bold shadow-[0_4px_12px_rgba(255,82,0,0.25)] transition-transform duration-150 active:scale-95">
+          Nudge Kabir
+        </button>
+      </section>
+
+      <!-- 3. Interactive Poll & Group Compatibility Card -->
+      <section aria-label="Group vote" class="w-full rounded-card bg-surface-card border border-outline-subtle p-page-margin shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-section-gap">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Group vote · Where to go?
+          </h2>
+          <span class="inline-flex items-center rounded-full bg-amber-pill px-sm py-xs text-amber-text font-label text-label-sm tabular-nums shrink-0">
+            Ends in 2h
+          </span>
+        </header>
+
+        <!-- Poll Options -->
+        <div class="flex flex-col gap-sm">
+          <!-- Option 1 (Leading) -->
+          <button type="button" data-poll-option="0" class="relative w-full overflow-hidden rounded-bubble border border-coral-rose/30 p-section-gap text-left transition-transform duration-150 active:scale-[0.99]">
+            <div data-poll-bar class="absolute inset-y-0 left-0 bg-gradient-to-r from-coral-rose/15 to-sunny-peach/30 transition-all duration-300" style="width: 75%;"></div>
+            <div class="relative z-10 flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">
+                  Indie Live Music Night · ₹499
+                </span>
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-rose font-label text-label-sm font-bold tabular-nums">
+                    89% match
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end gap-xs shrink-0">
+                <div class="flex items-center -space-x-1.5" aria-hidden="true">
+                  <img src="images/image_1.png" alt class="w-5 h-5 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_2.png" alt class="w-5 h-5 rounded-full object-cover ring-2 ring-surface-card">
+                  <img src="images/image_3.png" alt class="w-5 h-5 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <span data-poll-votes data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  3 votes
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Option 2 -->
+          <button type="button" data-poll-option="1" class="relative w-full overflow-hidden rounded-bubble border border-outline-subtle p-section-gap text-left transition-transform duration-150 active:scale-[0.99]">
+            <div data-poll-bar class="absolute inset-y-0 left-0 bg-bubble-gray transition-all duration-300" style="width: 25%;"></div>
+            <div class="relative z-10 flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">
+                  Toit Rooftop Bistro · ₹600
+                </span>
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center rounded-full bg-peach-tint px-sm py-xs text-coral-rose font-label text-label-sm font-bold tabular-nums">
+                    82% match
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end gap-xs shrink-0">
+                <div class="flex items-center -space-x-1.5" aria-hidden="true">
+                  <img src="images/image_4.png" alt class="w-5 h-5 rounded-full object-cover ring-2 ring-surface-card">
+                </div>
+                <span data-poll-votes data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  1 vote
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Card Footer CTA -->
+        <button type="button" class="w-full rounded-full bg-coral-rose px-lg py-section-gap text-white font-title text-title-sm font-bold shadow-[0_6px_18px_rgba(255,82,0,0.28)] transition-transform duration-150 active:scale-[0.98] inline-flex items-center justify-center">
+          <span>Confirm winner &amp; book →</span>
+        </button>
+      </section>
+
+      <!-- 4. Scoped Discussion Thread -->
+      <section aria-label="Plan chat" class="flex flex-col gap-section-gap pt-xs">
+        <div class="flex items-center gap-sm">
+          <div class="h-px flex-1 bg-outline-subtle"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Plan chat</span>
+          <div class="h-px flex-1 bg-outline-subtle"></div>
+        </div>
+
+        <div id="chat-thread" class="flex flex-col gap-section-gap">
+          <!-- Message 1 (Left-aligned, Rahul) -->
+          <div class="flex items-end gap-sm max-w-[85%]">
+            <img src="images/image_1.png" alt="Rahul" class="w-7 h-7 rounded-full object-cover shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="rounded-bubble rounded-bl-xs bg-bubble-gray px-section-gap py-sm text-on-surface font-body text-body-md">
+                Should we grab dinner nearby before the music starts?
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant px-xs tabular-nums">
+                8:14 PM
+              </span>
+            </div>
+          </div>
+
+          <!-- Message 2 (Right-aligned, You) -->
+          <div class="flex flex-col items-end gap-xs self-end max-w-[85%]">
+            <div class="rounded-bubble rounded-br-xs bg-bubble-peach px-section-gap py-sm text-on-surface font-body text-body-md">
+              Yes! Let&#39;s lock the tickets first and add a Dineout spot.
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant px-xs tabular-nums">
+              8:16 PM
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Bottom Scoped Input Bar (Fixed) -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-card/95 backdrop-blur-md border-t border-outline-subtle px-page-margin pt-sm pb-section-gap shadow-[0_-8px_24px_rgba(0,0,0,0.04)] flex flex-col gap-sm">
+      <!-- Quick Action Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto no-scrollbar">
+        <button type="button" class="shrink-0 rounded-full bg-surface-card border border-outline-subtle px-section-gap py-xs text-on-surface font-label text-label-sm transition-colors duration-150 hover:bg-surface active:scale-95">
+          + Add option
+        </button>
+        <button type="button" class="shrink-0 rounded-full bg-surface-card border border-outline-subtle px-section-gap py-xs text-on-surface font-label text-label-sm transition-colors duration-150 hover:bg-surface active:scale-95">
+          + New poll
+        </button>
+        <button type="button" class="shrink-0 rounded-full bg-surface-card border border-outline-subtle px-section-gap py-xs text-on-surface font-label text-label-sm transition-colors duration-150 hover:bg-surface active:scale-95">
+          Dinner nearby
+        </button>
+      </div>
+
+      <!-- Pill Input & Send Button -->
+      <form id="chat-form" class="flex items-center gap-sm">
+        <input id="chat-input" type="text" placeholder="Message the plan..." aria-label="Message the plan" class="flex-1 rounded-full bg-surface border border-outline-subtle px-page-margin py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-coral-rose focus:ring-1 focus:ring-coral-rose focus:outline-none">
+        <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-coral-rose text-white inline-flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(255,82,0,0.28)] transition-transform duration-150 active:scale-95">
+          <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var nudgeBtn = document.getElementById('nudge-btn');
+      if (nudgeBtn) {
+        nudgeBtn.addEventListener('click', function () {
+          nudgeBtn.textContent = 'Nudged ✓';
+          setTimeout(function () {
+            nudgeBtn.textContent = 'Nudge Kabir';
+          }, 2000);
+        });
+      }
+
+      var chatForm = document.getElementById('chat-form');
+      var chatInput = document.getElementById('chat-input');
+      var chatThread = document.getElementById('chat-thread');
+      if (chatForm && chatInput && chatThread) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = chatInput.value.trim();
+          if (!text) return;
+          var wrapper = document.createElement('div');
+          wrapper.className = 'flex flex-col items-end gap-xs self-end max-w-[85%]';
+          var bubble = document.createElement('div');
+          bubble.className = 'rounded-bubble rounded-br-xs bg-bubble-peach px-section-gap py-sm text-on-surface font-body text-body-md';
+          bubble.textContent = text;
+          var time = document.createElement('span');
+          time.className = 'font-body text-body-sm text-on-surface-variant px-xs tabular-nums';
+          time.textContent = 'Just now';
+          wrapper.appendChild(bubble);
+          wrapper.appendChild(time);
+          chatThread.appendChild(wrapper);
+          chatInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

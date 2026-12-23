@@ -1,0 +1,1005 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Going out is better together</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vibrant-orange': '#FC8019',
+        'peach-tint': '#FFF5EE',
+        'skin-light': '#FBECE2',
+        'skin-mid': '#F4DAC8',
+        'skin-deep': '#ECC9B2',
+        'orange-soft': '#FFF1E6',
+        'orange-deep': '#984800',
+        'emerald-match': '#04825B',
+        'mint-pill': '#ECFDF5',
+        'amber-pill': '#FEF3C7',
+        'amber-text': '#B45309',
+        'light-primary': '#984800',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6DFCE',
+        'light-on-surface': '#111827',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#111827',
+        'light-on-surface-variant': '#5C4B42',
+        'light-outline': '#E2C9B8',
+        'brand-orange': '#FC4C02',
+        'brand-orange-deep': '#D93F00',
+        'brand-peach': '#FFF0E6',
+        'brand-cream': '#FFFAF5',
+        'brand-bg': '#F8F7F5',
+        'brand-dark': '#191919',
+        'brand-secondary': '#656565',
+        'brand-green': '#07845B',
+        'brand-white': '#FFFFFF',
+        'brand-border': '#EAE6E1',
+        'brand-coral': '#FF6B35',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'card': '16px',
+        'card-md': '20px',
+        'card-lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'section-gap': '12px',
+        'page-margin': '16px',
+        'lg': '20px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'surface-transition': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'surface-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'surface-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-dark font-body antialiased selection:bg-brand-peach selection:text-brand-orange-deep">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 2. Navigation Header -->
+    <header class="sticky top-0 z-50 bg-brand-cream/95 border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-xl h-20 flex items-center justify-between gap-xl">
+        <!-- Left: Gather Logo & Swiggy Label -->
+        <a href="#" class="flex items-center gap-section-gap group focus-visible:ring-2 focus-visible:ring-brand-orange-deep rounded-full">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-orange to-brand-orange-deep flex items-center justify-center shadow-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="3.2" fill="#FFFFFF"></circle>
+              <circle cx="15.5" cy="10.5" r="2.7" fill="#FFF0E6"></circle>
+              <path d="M4.5 18.5C4.5 15.8 6.5 14 9 14C11.5 14 13.5 15.8 13.5 18.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+              <path d="M14.5 18.5C14.5 16.4 16 15 18 15C19.5 15 20.5 15.9 20.8 17.2" stroke="#FFF0E6" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-sm">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-dark tracking-tight">Gather</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-secondary bg-brand-peach px-sm py-xs rounded-full">Alive on Swiggy</span>
+          </div>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+          <a href="#discover" class="font-label text-title-sm text-brand-secondary hover:text-brand-orange-deep transition-colors duration-tap-feedback">Discover</a>
+          <a href="#how-it-works" class="font-label text-title-sm text-brand-secondary hover:text-brand-orange-deep transition-colors duration-tap-feedback">How It Works</a>
+          <a href="#features" class="font-label text-title-sm text-brand-secondary hover:text-brand-orange-deep transition-colors duration-tap-feedback">Features</a>
+          <a href="#for-groups" class="font-label text-title-sm text-brand-secondary hover:text-brand-orange-deep transition-colors duration-tap-feedback">For Groups</a>
+        </nav>
+
+        <!-- Right: Actions -->
+        <div class="flex items-center gap-lg">
+          <button type="button" class="font-label text-title-sm text-brand-dark hover:text-brand-orange-deep transition-colors duration-tap-feedback px-sm py-xs">
+            Log In
+          </button>
+          <a href="#cta" class="inline-flex items-center gap-sm rounded-full bg-brand-orange-deep px-xl py-section-gap font-label text-title-sm text-brand-white shadow-sm hover:bg-brand-orange transition-colors duration-tap-feedback">
+            <span>Get Started</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 3. Hero Section -->
+      <section class="relative overflow-hidden bg-brand-cream pt-12 pb-20 border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-xl">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-sm rounded-full bg-brand-white border border-brand-border px-page-margin py-xs shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-green shadow-sm" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-brand-dark">Your city is alive tonight</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 data-design-text-token="display-xl" class="font-headline text-display-xl text-brand-dark text-balance">
+              Going out is better <span class="text-brand-orange">together.</span>
+            </h1>
+
+            <!-- Supporting Copy -->
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-secondary max-w-prose text-pretty">
+              Discover great places, see who&#39;s free, and turn your next group chat into a real plan. Gather brings dining, live events, and friends together in one place.
+            </p>
+
+            <!-- CTA Row -->
+            <div class="flex flex-wrap items-center gap-page-margin">
+              <a href="#discover" class="inline-flex items-center gap-sm rounded-full bg-brand-orange-deep px-8 py-4 font-label text-title-md text-brand-white shadow-md hover:bg-brand-orange transition-colors duration-tap-feedback">
+                <span>Explore Gather</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#how-it-works" class="inline-flex items-center gap-sm rounded-full bg-brand-white border border-brand-border px-7 py-4 font-label text-title-md text-brand-dark hover:border-brand-orange-deep hover:text-brand-orange-deep transition-colors duration-tap-feedback">
+                <span>See How It Works</span>
+              </a>
+            </div>
+
+            <!-- Friend Avatars Row -->
+            <div class="flex items-center gap-page-margin pt-sm">
+              <div class="flex -space-x-3">
+                <img src="images/image_1.png" alt="Ananya" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-white">
+                <img src="images/image_2.png" alt="Rahul" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-white">
+                <img src="images/image_3.png" alt="Sneha" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-white">
+                <img src="images/image_4.png" alt="Vikram" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-white">
+                <img src="images/image_5.png" alt="Kabir" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-white">
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">
+                Made for spontaneous plans and memorable nights.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Layered High-Fidelity Product Preview -->
+          <div class="lg:col-span-6 relative flex justify-center items-center py-6">
+            <!-- Soft Peach Glow Behind Composition -->
+            <div class="absolute inset-4 rounded-full bg-brand-peach blur-3xl opacity-90 pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Main App Screen Preview -->
+            <div class="relative z-10 w-full max-w-md bg-brand-white rounded-card-lg border border-brand-border shadow-2xl overflow-hidden">
+              <!-- App Header -->
+              <div class="bg-brand-cream px-lg py-page-margin border-b border-brand-border flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <div class="w-7 h-7 rounded-full bg-brand-orange flex items-center justify-center">
+                    <span class="material-symbols-outlined text-brand-white text-sm" aria-hidden="true">groups</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Gather</span>
+                </div>
+                <div class="inline-flex items-center gap-xs bg-brand-white border border-brand-border rounded-full px-section-gap py-xs">
+                  <span class="material-symbols-outlined text-brand-orange text-sm" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-dark">Indiranagar, Bengaluru</span>
+                </div>
+              </div>
+
+              <!-- Friends Free Tonight -->
+              <div class="px-lg py-page-margin border-b border-brand-border">
+                <div class="flex items-center justify-between mb-section-gap">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Friends Free Tonight</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match">4 available</span>
+                </div>
+                <div class="grid grid-cols-4 gap-section-gap">
+                  <div class="flex flex-col items-center gap-xs">
+                    <div class="relative">
+                      <img src="images/image_1.png" alt="Ananya" class="w-12 h-12 rounded-full object-cover ring-2 ring-brand-green p-0.5 bg-brand-white">
+                      <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-brand-green ring-2 ring-brand-white"></span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-brand-dark">Ananya</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-xs">
+                    <div class="relative">
+                      <img src="images/image_2.png" alt="Rahul" class="w-12 h-12 rounded-full object-cover ring-2 ring-brand-green p-0.5 bg-brand-white">
+                      <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-brand-green ring-2 ring-brand-white"></span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-brand-dark">Rahul</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-xs">
+                    <div class="relative">
+                      <img src="images/image_3.png" alt="Sneha" class="w-12 h-12 rounded-full object-cover ring-2 ring-brand-green p-0.5 bg-brand-white">
+                      <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-brand-green ring-2 ring-brand-white"></span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-brand-dark">Sneha</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-xs">
+                    <div class="relative">
+                      <img src="images/image_5.png" alt="Kabir" class="w-12 h-12 rounded-full object-cover ring-2 ring-brand-green p-0.5 bg-brand-white">
+                      <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-brand-green ring-2 ring-brand-white"></span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-brand-dark">Kabir</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Plan Card -->
+              <div class="p-lg">
+                <div class="rounded-card border border-brand-border overflow-hidden bg-brand-cream">
+                  <div class="relative h-44">
+                    <img src="images/image_6.png" alt="Indie Live Music Night" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 rounded-full bg-brand-white/95 px-section-gap py-xs font-label text-label-sm text-orange-deep">
+                      Scenes · Live Music
+                    </span>
+                  </div>
+                  <div class="p-page-margin flex flex-col gap-section-gap bg-brand-white">
+                    <div class="flex items-start justify-between gap-sm">
+                      <div>
+                        <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Indie Live Music Night</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary">Koramangala · Tonight, 8:30 PM</p>
+                      </div>
+                      <div class="inline-flex items-center gap-xs bg-mint-pill px-sm py-xs rounded-sm">
+                        <span class="material-symbols-outlined text-emerald-match text-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match tabular-nums">4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-xs">
+                      <div class="flex items-center gap-sm">
+                        <div class="flex -space-x-2">
+                          <img src="images/image_1.png" alt="Ananya" class="w-7 h-7 rounded-full object-cover ring-2 ring-brand-white">
+                          <img src="images/image_2.png" alt="Rahul" class="w-7 h-7 rounded-full object-cover ring-2 ring-brand-white">
+                          <img src="images/image_3.png" alt="Sneha" class="w-7 h-7 rounded-full object-cover ring-2 ring-brand-white">
+                        </div>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">₹499 / person</span>
+                      </div>
+                      <button type="button" class="rounded-full bg-brand-orange-deep px-page-margin py-sm font-label text-label-lg text-brand-white shadow-sm hover:opacity-95 transition-opacity duration-tap-feedback">
+                        Create Plan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Card 1: Ananya is free tonight -->
+            <div class="hidden sm:flex absolute -top-2 -left-4 z-20 items-center gap-section-gap bg-brand-white rounded-card border border-brand-border px-page-margin py-section-gap shadow-lg -rotate-2">
+              <img src="images/image_1.png" alt="Ananya" class="w-9 h-9 rounded-full object-cover">
+              <div>
+                <div class="flex items-center gap-xs">
+                  <span class="w-2 h-2 rounded-full bg-brand-green" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match">Available now</span>
+                </div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Ananya is free tonight</p>
+              </div>
+            </div>
+
+            <!-- Floating Card 2: Group vote -->
+            <div class="hidden sm:flex flex-col gap-sm absolute top-1/2 -right-6 z-20 bg-brand-white rounded-card border border-brand-border p-page-margin shadow-lg rotate-2 w-48">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-secondary">Group vote</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-orange-deep tabular-nums">4 of 5 voted</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-brand-peach overflow-hidden">
+                <div class="w-4/5 h-full rounded-full bg-brand-orange"></div>
+              </div>
+            </div>
+
+            <!-- Floating Card 3: Table confirmed -->
+            <div class="hidden sm:flex absolute -bottom-3 -left-2 z-20 items-center gap-section-gap bg-brand-white rounded-card border border-brand-border px-page-margin py-section-gap shadow-lg -rotate-1">
+              <div class="w-9 h-9 rounded-full bg-mint-pill flex items-center justify-center">
+                <span class="material-symbols-outlined text-emerald-match text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </div>
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Table confirmed</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">Saturday · 8:30 PM</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Experience Discovery Section -->
+      <section id="discover" class="py-20 bg-brand-bg">
+        <div class="max-w-7xl mx-auto px-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-10">
+            <div class="flex flex-col gap-sm">
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-brand-dark">Find your kind of night.</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-secondary">
+                From rooftop dinners to live gigs, discover experiences your whole crew will love.
+              </p>
+            </div>
+            <a href="#discover" class="inline-flex items-center gap-xs font-label text-title-md text-orange-deep hover:text-orange-deep transition-colors duration-tap-feedback whitespace-nowrap">
+              <span>Explore all experiences</span>
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- 4-Card Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl items-stretch">
+
+            <!-- Card 1: Rooftop Dining -->
+            <article class="group bg-brand-white rounded-card-md border border-brand-border overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-surface-transition flex flex-col h-full">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/image_7.png" alt="Rooftop Dining in Indiranagar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-transition">
+                <span class="absolute top-3 left-3 rounded-full bg-brand-white/95 px-section-gap py-xs font-label text-label-sm text-brand-dark">
+                  Dining
+                </span>
+                <button type="button" data-bookmark aria-label="Bookmark Rooftop Dining" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-brand-white/95 flex items-center justify-center text-brand-dark hover:text-orange-deep transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-page-margin">
+                <div>
+                  <div class="flex items-start justify-between gap-sm mb-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Rooftop Dining</h3>
+                    <span class="inline-flex items-center gap-xs bg-mint-pill px-sm py-xs rounded-sm shrink-0">
+                      <span class="material-symbols-outlined text-emerald-match text-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match tabular-nums">4.8</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Indiranagar, Bengaluru</p>
+                </div>
+                <div class="pt-section-gap border-t border-brand-border flex items-center justify-between">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark tabular-nums">From ₹799 per person</span>
+                  <div class="flex -space-x-2">
+                    <img src="images/image_1.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_2.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Indie Live Music Night -->
+            <article class="group bg-brand-white rounded-card-md border border-brand-border overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-surface-transition flex flex-col h-full">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/image_6.png" alt="Indie Live Music Night" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-transition">
+                <span class="absolute top-3 left-3 rounded-full bg-brand-white/95 px-section-gap py-xs font-label text-label-sm text-orange-deep">
+                  Live Music
+                </span>
+                <button type="button" data-bookmark aria-label="Bookmark Indie Live Music Night" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-brand-white/95 flex items-center justify-center text-brand-dark hover:text-orange-deep transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-page-margin">
+                <div>
+                  <div class="flex items-start justify-between gap-sm mb-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Indie Live Music Night</h3>
+                    <span class="inline-flex items-center gap-xs bg-mint-pill px-sm py-xs rounded-sm shrink-0">
+                      <span class="material-symbols-outlined text-emerald-match text-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match tabular-nums">4.7</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Koramangala, Bengaluru</p>
+                </div>
+                <div class="pt-section-gap border-t border-brand-border flex items-center justify-between">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark tabular-nums">From ₹499</span>
+                  <div class="flex -space-x-2">
+                    <img src="images/image_3.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_5.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Saturday Stand-up Special -->
+            <article class="group bg-brand-white rounded-card-md border border-brand-border overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-surface-transition flex flex-col h-full">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/image_8.png" alt="Saturday Stand-up Special" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-transition">
+                <span class="absolute top-3 left-3 rounded-full bg-brand-white/95 px-section-gap py-xs font-label text-label-sm text-brand-dark">
+                  Comedy
+                </span>
+                <button type="button" data-bookmark aria-label="Bookmark Saturday Stand-up Special" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-brand-white/95 flex items-center justify-center text-brand-dark hover:text-orange-deep transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-page-margin">
+                <div>
+                  <div class="flex items-start justify-between gap-sm mb-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Saturday Stand-up Special</h3>
+                    <span class="inline-flex items-center gap-xs bg-mint-pill px-sm py-xs rounded-sm shrink-0">
+                      <span class="material-symbols-outlined text-emerald-match text-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match tabular-nums">4.6</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">HSR Layout, Bengaluru</p>
+                </div>
+                <div class="pt-section-gap border-t border-brand-border flex items-center justify-between">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark tabular-nums">From ₹399</span>
+                  <div class="flex -space-x-2">
+                    <img src="images/image_4.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_1.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: The Courtyard Social -->
+            <article class="group bg-brand-white rounded-card-md border border-brand-border overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-surface-transition flex flex-col h-full">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/image_9.png" alt="The Courtyard Social" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-transition">
+                <span class="absolute top-3 left-3 rounded-full bg-brand-white/95 px-section-gap py-xs font-label text-label-sm text-brand-dark">
+                  Outdoor Dining
+                </span>
+                <button type="button" data-bookmark aria-label="Bookmark The Courtyard Social" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-brand-white/95 flex items-center justify-center text-brand-dark hover:text-orange-deep transition-colors">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-page-margin">
+                <div>
+                  <div class="flex items-start justify-between gap-sm mb-xs">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">The Courtyard Social</h3>
+                    <span class="inline-flex items-center gap-xs bg-mint-pill px-sm py-xs rounded-sm shrink-0">
+                      <span class="material-symbols-outlined text-emerald-match text-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-match tabular-nums">4.8</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Whitefield, Bengaluru</p>
+                </div>
+                <div class="pt-section-gap border-t border-brand-border flex items-center justify-between">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark tabular-nums">From ₹999 per person</span>
+                  <div class="flex -space-x-2">
+                    <img src="images/image_2.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_3.png" alt="Friend" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Product Story Section -->
+      <section id="how-it-works" class="py-24 bg-brand-white border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-xl">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-brand-dark text-balance">
+              From ‘What&#39;s the plan?’ to ‘We&#39;re booked.’
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+            <!-- Step 01 -->
+            <div class="bg-brand-peach rounded-card-lg p-xl flex flex-col justify-between gap-xl border border-brand-border">
+              <div class="bg-brand-white rounded-card p-page-margin border border-brand-border shadow-sm flex flex-col gap-section-gap">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Who&#39;s free tonight</span>
+                  <span class="rounded-full bg-mint-pill px-sm py-xs font-label text-label-sm text-emerald-match">3 online</span>
+                </div>
+                <div class="flex items-center gap-section-gap">
+                  <img src="images/image_1.png" alt="Ananya" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-green">
+                  <img src="images/image_2.png" alt="Rahul" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-green">
+                  <img src="images/image_3.png" alt="Sneha" class="w-10 h-10 rounded-full object-cover ring-2 ring-brand-green">
+                </div>
+                <div class="rounded-DEFAULT bg-brand-cream p-section-gap border border-brand-border flex items-center gap-section-gap">
+                  <img src="images/image_10.png" alt="Toit Brewpub" class="w-14 h-14 rounded-sm object-cover shrink-0">
+                  <div class="min-w-0">
+                    <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Toit Brewpub</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary">2 friends saved this</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-orange-deep tabular-nums">01</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-dark mt-xs mb-sm">Discover the vibe</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">
+                  See who&#39;s free and discover places your friends are excited about.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="bg-brand-peach rounded-card-lg p-xl flex flex-col justify-between gap-xl border border-brand-border">
+              <div class="bg-brand-white rounded-card p-page-margin border border-brand-border shadow-sm flex flex-col gap-section-gap">
+                <div class="flex items-center justify-between">
+                  <div class="flex -space-x-2">
+                    <img src="images/image_1.png" alt="Ananya" class="w-7 h-7 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_2.png" alt="Rahul" class="w-7 h-7 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_4.png" alt="Vikram" class="w-7 h-7 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                  <span class="rounded-full bg-mint-pill px-sm py-xs font-label text-label-sm text-emerald-match">4 Going</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <div class="flex justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-dark">The Courtyard Social</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-orange-deep tabular-nums">4 votes</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-brand-peach overflow-hidden">
+                    <div class="w-4/5 h-full rounded-full bg-brand-orange"></div>
+                  </div>
+                </div>
+                <div class="rounded-DEFAULT bg-brand-cream px-section-gap py-sm border border-brand-border">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-dark">
+                    <span class="font-semibold">Rahul:</span> 8:30 PM works for everyone!
+                  </p>
+                </div>
+              </div>
+              <div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-orange-deep tabular-nums">02</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-dark mt-xs mb-sm">Plan together</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">
+                  Invite friends, vote on places, and settle the details in one shared room.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="bg-brand-peach rounded-card-lg p-xl flex flex-col justify-between gap-xl border border-brand-border">
+              <div class="bg-brand-white rounded-card p-page-margin border border-brand-border shadow-sm flex flex-col gap-section-gap">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-emerald-match text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-emerald-match">Confirmed</span>
+                  </div>
+                  <span class="material-symbols-outlined text-brand-dark text-2xl" aria-hidden="true">qr_code_2</span>
+                </div>
+                <div class="flex items-center gap-section-gap">
+                  <img src="images/image_7.png" alt="Booked venue" class="w-16 h-16 rounded-sm object-cover shrink-0">
+                  <div>
+                    <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Rooftop Dining</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">Sat, 8:30 PM · Table for 5</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-xs border-t border-brand-border">
+                  <div class="flex -space-x-2">
+                    <img src="images/image_1.png" alt="Ananya" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_2.png" alt="Rahul" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_3.png" alt="Sneha" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_5.png" alt="Kabir" class="w-6 h-6 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-dark">Pass ready</span>
+                </div>
+              </div>
+              <div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-orange-deep tabular-nums">03</span>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-dark mt-xs mb-sm">Book and go</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">
+                  Confirm your group booking and get ready for a great night out.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Social Presence Feature -->
+      <section class="py-24 bg-brand-peach">
+        <div class="max-w-7xl mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left -->
+          <div class="lg:col-span-5 flex flex-col gap-xl">
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-brand-dark text-balance">
+              See who&#39;s up for it.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-secondary">
+              Know when your friends are free, what they&#39;re interested in, and which plans are picking up momentum.
+            </p>
+            <div class="flex flex-col gap-page-margin pt-sm">
+              <div class="flex items-center gap-page-margin">
+                <div class="w-11 h-11 rounded-DEFAULT bg-brand-white border border-brand-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-orange-deep text-xl" aria-hidden="true">bolt</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-dark">Live availability</span>
+              </div>
+              <div class="flex items-center gap-page-margin">
+                <div class="w-11 h-11 rounded-DEFAULT bg-brand-white border border-brand-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-orange-deep text-xl" aria-hidden="true">favorite</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-dark">Shared interests</span>
+              </div>
+              <div class="flex items-center gap-page-margin">
+                <div class="w-11 h-11 rounded-DEFAULT bg-brand-white border border-brand-border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-orange-deep text-xl" aria-hidden="true">group_add</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-dark">Instant group invitations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Social Feed Preview -->
+          <div class="lg:col-span-7 bg-brand-white rounded-card-lg border border-brand-border p-xl shadow-xl flex flex-col gap-page-margin">
+            <!-- Item 1 -->
+            <div class="flex items-center justify-between gap-page-margin p-page-margin rounded-card bg-brand-cream border border-brand-border">
+              <div class="flex items-center gap-section-gap">
+                <div class="relative shrink-0">
+                  <img src="images/image_1.png" alt="Ananya" class="w-12 h-12 rounded-full object-cover">
+                  <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-brand-green ring-2 ring-brand-white"></span>
+                </div>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Ananya is free tonight</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">Indiranagar · 2m ago</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="rounded-full bg-mint-pill px-section-gap py-xs font-label text-label-sm text-emerald-match">Free now</span>
+                <button type="button" class="rounded-full bg-brand-orange-deep px-page-margin py-xs font-label text-label-sm text-brand-white hover:bg-brand-orange-deep transition-colors">Invite</button>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex items-center justify-between gap-page-margin p-page-margin rounded-card bg-brand-white border border-brand-border">
+              <div class="flex items-center gap-section-gap">
+                <img src="images/image_2.png" alt="Rahul" class="w-12 h-12 rounded-full object-cover shrink-0">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Rahul saved Indie Live Music Night</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">Koramangala · 14m ago</p>
+                </div>
+              </div>
+              <button type="button" class="rounded-full bg-brand-peach px-page-margin py-xs font-label text-label-sm text-orange-deep hover:bg-brand-orange hover:text-brand-white transition-colors">Start Plan</button>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="flex items-center justify-between gap-page-margin p-page-margin rounded-card bg-brand-white border border-brand-border">
+              <div class="flex items-center gap-section-gap">
+                <img src="images/image_3.png" alt="Sneha" class="w-12 h-12 rounded-full object-cover shrink-0">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Sneha and 3 friends are planning dinner</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">Saturday, 8:30 PM · 28m ago</p>
+                </div>
+              </div>
+              <button type="button" class="rounded-full bg-brand-peach px-page-margin py-xs font-label text-label-sm text-orange-deep hover:bg-brand-orange hover:text-brand-white transition-colors">Join Room</button>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="flex items-center justify-between gap-page-margin p-page-margin rounded-card bg-brand-white border border-brand-border">
+              <div class="flex items-center gap-section-gap">
+                <img src="images/image_5.png" alt="Arnav" class="w-12 h-12 rounded-full object-cover shrink-0">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-brand-dark">Arnav voted for The Courtyard Social</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary tabular-nums">Whitefield · 42m ago</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-brand-cream border border-brand-border px-section-gap py-xs font-label text-label-sm text-brand-dark">Voted</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Shared Planning Feature -->
+      <section id="for-groups" class="py-24 bg-brand-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-xl">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-brand-dark">One plan. Everyone in.</h2>
+          </div>
+
+          <!-- Soft Orange Gradient Backdrop -->
+          <div class="relative rounded-card-lg bg-gradient-to-br from-brand-peach via-brand-cream to-brand-peach p-8 border border-brand-border shadow-sm">
+            <!-- Rounded Browser-Style Frame -->
+            <div class="bg-brand-white rounded-card-lg border border-brand-border shadow-2xl overflow-hidden">
+              <!-- Browser Top Chrome -->
+              <div class="bg-brand-cream px-lg py-section-gap border-b border-brand-border flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="w-3 h-3 rounded-full bg-brand-border"></span>
+                  <span class="w-3 h-3 rounded-full bg-brand-border"></span>
+                  <span class="w-3 h-3 rounded-full bg-brand-border"></span>
+                </div>
+                <div class="rounded-full bg-brand-white border border-brand-border px-lg py-xs font-body text-body-sm text-brand-secondary">
+                  gather.app/plan/saturday-night-out
+                </div>
+                <div class="w-12"></div>
+              </div>
+
+              <!-- Plan Room Header -->
+              <div class="px-xl py-lg border-b border-brand-border flex flex-wrap items-center justify-between gap-lg">
+                <div>
+                  <h3 data-design-text-token="display-sm" class="font-headline text-display-sm text-brand-dark">Saturday Night Out</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary tabular-nums">Saturday, Dec 20 · 8:30 PM · 5 Friends</p>
+                </div>
+                <div class="flex items-center gap-lg">
+                  <div class="flex -space-x-2">
+                    <img src="images/image_1.png" alt="Ananya" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_2.png" alt="Rahul" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_3.png" alt="Sneha" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_4.png" alt="Vikram" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-white">
+                    <img src="images/image_5.png" alt="Kabir" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-white">
+                  </div>
+                  <button type="button" class="rounded-full bg-brand-orange-deep px-xl py-section-gap font-label text-title-sm text-brand-white shadow-sm hover:opacity-95 transition-opacity">
+                    Confirm &amp; Book
+                  </button>
+                </div>
+              </div>
+
+              <!-- Plan Room Body: Voting + RSVP + Chat -->
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Venue Voting Cards (Left 7 cols) -->
+                <div class="lg:col-span-7 p-xl border-b lg:border-b-0 lg:border-r border-brand-border flex flex-col gap-page-margin">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Venue Poll</span>
+                    <div class="flex items-center gap-sm">
+                      <span class="rounded-full bg-mint-pill px-section-gap py-xs font-label text-label-sm text-emerald-match">3 Going</span>
+                      <span class="rounded-full bg-amber-pill px-section-gap py-xs font-label text-label-sm text-amber-text">1 Maybe</span>
+                      <span class="rounded-full bg-brand-bg px-section-gap py-xs font-label text-label-sm text-brand-secondary">1 Pending</span>
+                    </div>
+                  </div>
+
+                  <!-- Option 1 -->
+                  <div class="rounded-card border-2 border-brand-orange bg-brand-cream p-page-margin flex items-center justify-between gap-page-margin">
+                    <div class="flex items-center gap-page-margin">
+                      <img src="images/image_9.png" alt="The Courtyard Social" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">The Courtyard Social</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary">Whitefield · Outdoor Dining · ₹999/person</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-section-gap">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-orange-deep tabular-nums">4 votes</span>
+                      <button type="button" class="rounded-full bg-brand-orange-deep px-page-margin py-xs font-label text-label-sm text-brand-white">Voted</button>
+                    </div>
+                  </div>
+
+                  <!-- Option 2 -->
+                  <div class="rounded-card border border-brand-border bg-brand-white p-page-margin flex items-center justify-between gap-page-margin">
+                    <div class="flex items-center gap-page-margin">
+                      <img src="images/image_6.png" alt="Indie Live Music Night" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Indie Live Music Night</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary">Koramangala · Live Gig · ₹499/person</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-section-gap">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-brand-secondary tabular-nums">2 votes</span>
+                      <button type="button" class="rounded-full bg-brand-bg border border-brand-border px-page-margin py-xs font-label text-label-sm text-brand-dark hover:border-brand-orange">Vote</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Plan Chat Panel (Right 5 cols) -->
+                <div class="lg:col-span-5 p-xl bg-brand-cream flex flex-col justify-between gap-page-margin">
+                  <div class="flex flex-col gap-section-gap">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Plan Chat</span>
+                    <div class="bg-brand-white rounded-card p-section-gap border border-brand-border">
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-orange-deep mb-xs">Ananya</p>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-brand-dark">Courtyard Social has outdoor tables open for 8:30 PM!</p>
+                    </div>
+                    <div class="bg-brand-white rounded-card p-section-gap border border-brand-border">
+                      <p data-design-text-token="label-sm" class="font-label text-label-sm text-brand-green mb-xs">Rahul</p>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-brand-dark">Locked my vote. Let&#39;s book before it fills up.</p>
+                    </div>
+                  </div>
+                  <div class="rounded-full bg-brand-white border border-brand-border px-page-margin py-sm flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary">Message the group...</span>
+                    <span class="material-symbols-outlined text-orange-deep text-lg" aria-hidden="true">send</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supporting 4 Feature Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl mt-12">
+            <div class="flex items-start gap-section-gap">
+              <span class="material-symbols-outlined text-orange-deep text-2xl shrink-0" aria-hidden="true">how_to_vote</span>
+              <div>
+                <h4 data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Group voting</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Pick the winner without endless polls.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-section-gap">
+              <span class="material-symbols-outlined text-orange-deep text-2xl shrink-0" aria-hidden="true">chat_bubble_outline</span>
+              <div>
+                <h4 data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Shared chat</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Keep every detail next to the venues.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-section-gap">
+              <span class="material-symbols-outlined text-orange-deep text-2xl shrink-0" aria-hidden="true">event_available</span>
+              <div>
+                <h4 data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">RSVP tracking</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Know who is Going, Maybe, or Pending.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-section-gap">
+              <span class="material-symbols-outlined text-orange-deep text-2xl shrink-0" aria-hidden="true">verified</span>
+              <div>
+                <h4 data-design-text-token="title-md" class="font-headline text-title-md text-brand-dark">Easy booking</h4>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Reserve tables and tickets in one tap.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Why Gather Section -->
+      <section id="features" class="py-24 bg-brand-white border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-xl">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-brand-dark">Everything your group needs.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl items-stretch">
+            <div class="bg-brand-cream rounded-card-md border border-brand-border p-xl flex flex-col gap-page-margin h-full">
+              <div class="w-12 h-12 rounded-card bg-brand-peach flex items-center justify-center">
+                <span class="material-symbols-outlined text-orange-deep text-2xl" aria-hidden="true">group</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Live Friend Status</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">See who is available tonight.</p>
+            </div>
+
+            <div class="bg-brand-cream rounded-card-md border border-brand-border p-xl flex flex-col gap-page-margin h-full">
+              <div class="w-12 h-12 rounded-card bg-brand-peach flex items-center justify-center">
+                <span class="material-symbols-outlined text-orange-deep text-2xl" aria-hidden="true">explore</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Personalized Discovery</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Find restaurants and events suited to your group.</p>
+            </div>
+
+            <div class="bg-brand-cream rounded-card-md border border-brand-border p-xl flex flex-col gap-page-margin h-full">
+              <div class="w-12 h-12 rounded-card bg-brand-peach flex items-center justify-center">
+                <span class="material-symbols-outlined text-orange-deep text-2xl" aria-hidden="true">forum</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Collaborative Plans</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Invite, vote, chat, and RSVP together.</p>
+            </div>
+
+            <div class="bg-brand-cream rounded-card-md border border-brand-border p-xl flex flex-col gap-page-margin h-full">
+              <div class="w-12 h-12 rounded-card bg-brand-peach flex items-center justify-center">
+                <span class="material-symbols-outlined text-orange-deep text-2xl" aria-hidden="true">confirmation_number</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-dark">Seamless Booking</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary">Move from a shared decision to a confirmed plan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. City Energy Section -->
+      <section class="relative overflow-hidden bg-brand-dark py-28">
+        <img src="images/image_11.png" alt="Bengaluru evening nightlife" class="absolute inset-0 w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-brand-dark/65"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-xl flex flex-col items-center text-center gap-xl">
+          <div class="flex flex-wrap justify-center gap-section-gap">
+            <span class="rounded-full bg-brand-white/15 border border-brand-white/25 px-page-margin py-xs font-label text-label-lg text-brand-white">Dining</span>
+            <span class="rounded-full bg-brand-white/15 border border-brand-white/25 px-page-margin py-xs font-label text-label-lg text-brand-white">Live Events</span>
+            <span class="rounded-full bg-brand-white/15 border border-brand-white/25 px-page-margin py-xs font-label text-label-lg text-brand-white">Nightlife</span>
+          </div>
+
+          <h2 data-design-text-token="display-xl" class="font-headline text-display-xl text-brand-white max-w-3xl text-balance">
+            Your city. Your people. Your plans.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-peach max-w-xl text-pretty">
+            Discover the places, events, and moments bringing your community together.
+          </p>
+          <a href="#discover" class="inline-flex items-center gap-sm rounded-full bg-gradient-to-r from-brand-orange to-brand-orange-deep px-8 py-4 font-label text-title-md text-brand-white shadow-lg hover:opacity-95 transition-opacity">
+            <span>Discover Bengaluru</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 10. Final Call to Action -->
+      <section id="cta" class="relative overflow-hidden bg-brand-orange-deep py-24">
+        <!-- Subtle Abstract Circular Decorations -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-brand-white/10 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-28 -right-20 w-96 h-96 rounded-full bg-brand-white/10 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-xl text-center flex flex-col items-center gap-xl">
+          <h2 data-design-text-token="display-xl" class="font-headline text-display-xl text-brand-white text-balance">
+            Your next great night starts here.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-brand-white max-w-xl text-pretty">
+            Bring your friends, discover something new, and make a plan with Gather.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-page-margin pt-sm">
+            <a href="#discover" class="rounded-full bg-brand-white px-8 py-4 font-label text-title-md text-brand-orange-deep shadow-lg hover:bg-brand-cream transition-colors">
+              Get Started
+            </a>
+            <a href="#discover" class="rounded-full border-2 border-brand-white/80 px-8 py-4 font-label text-title-md text-brand-white hover:bg-brand-white/10 transition-colors">
+              Explore Experiences
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="bg-brand-cream border-t border-brand-border pt-16 pb-12">
+      <div class="max-w-7xl mx-auto px-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-brand-border">
+          <!-- Brand -->
+          <div class="md:col-span-5 flex flex-col gap-page-margin">
+            <div class="flex items-center gap-section-gap">
+              <div class="w-9 h-9 rounded-full bg-brand-orange flex items-center justify-center">
+                <span class="material-symbols-outlined text-brand-white text-lg" aria-hidden="true">groups</span>
+              </div>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-brand-dark">Gather</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-brand-secondary max-w-sm">
+              A social discovery and planning experience for dining, events, and everything in between.
+            </p>
+          </div>
+
+          <!-- Columns -->
+          <div class="md:col-span-2 flex flex-col gap-section-gap">
+            <h4 data-design-text-token="title-sm" class="font-headline text-title-sm text-brand-dark">Product</h4>
+            <a href="#discover" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">Discover</a>
+            <a href="#how-it-works" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">How It Works</a>
+            <a href="#features" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">Features</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-section-gap">
+            <h4 data-design-text-token="title-sm" class="font-headline text-title-sm text-brand-dark">Gather</h4>
+            <a href="#" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">About</a>
+            <a href="#" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">Our Vision</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-section-gap">
+            <h4 data-design-text-token="title-sm" class="font-headline text-title-sm text-brand-dark">Explore</h4>
+            <a href="#discover" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">Dineout</a>
+            <a href="#discover" class="font-body text-body-md text-brand-secondary hover:text-brand-orange">Scenes</a>
+          </div>
+        </div>
+
+        <div class="pt-8 flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-secondary">
+            © 2026 Gather. Hackathon prototype.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-bookmark]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const active = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!active));
+        btn.classList.toggle('text-brand-orange', !active);
+        if (icon) {
+          icon.style.fontVariationSettings = !active ? "'FILL' 1" : "'FILL' 0";
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

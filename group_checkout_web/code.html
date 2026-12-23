@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gather — Group Checkout (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'coral-rose': '#FF5200',
+            'warm-orange': '#FC8019',
+            'sunny-peach': '#FFA700',
+            'coral-text': '#8C2800',
+            'peach-tint': '#FFEDE3',
+            'mint-pill': '#ECFDF5',
+            'emerald-text': '#0E7C52',
+            'amber-pill': '#FFFBEB',
+            'amber-text': '#92400E',
+            'surface': '#F8F8FA',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#1B0D0B',
+            'on-surface-variant': '#535665',
+            'outline-subtle': '#E9E9EB',
+          },
+          borderRadius: {
+            'card': '20px',
+            'input': '14px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'section-gap': '12px',
+            'page-margin': '16px',
+            'lg': '20px',
+            'xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Gilroy"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sunset-mesh-header {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 82, 0, 0.14) 0%, rgba(255, 82, 0, 0) 45%),
+        radial-gradient(circle at 88% 12%, rgba(252, 128, 25, 0.18) 0%, rgba(252, 128, 25, 0) 45%),
+        linear-gradient(180deg, #FFEDE3 0%, #F8F8FA 38%, #F8F8FA 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full sunset-mesh-header flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Web Top Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full bg-surface-card/90 backdrop-blur-md border-b border-outline-subtle">
+      <div class="max-w-[1280px] mx-auto px-xl py-section-gap flex items-center justify-between gap-lg">
+        <a href="../home-discover-web/HomeDiscoverWeb.html" class="flex items-center gap-sm shrink-0">
+          <div class="w-9 h-9 rounded-input bg-coral-rose shadow-[0_4px_12px_rgba(255,82,0,0.22)] inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-white" aria-hidden="true">hub</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Gather</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-sm bg-surface/80 border border-outline-subtle rounded-full p-xs">
+          <a href="../home-discover-web/HomeDiscoverWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="../explore-web/ExploreWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span>Explore</span>
+          </a>
+          <a href="../plan-room-web/PlanRoomWeb.html" aria-current="page" class="inline-flex items-center gap-xs rounded-full bg-coral-rose px-page-margin py-xs text-white font-label text-label-lg font-bold shadow-[0_4px_12px_rgba(255,82,0,0.20)]">
+            <span class="material-symbols-outlined text-title-md text-white" aria-hidden="true">event_note</span>
+            <span>Plans</span>
+          </a>
+          <a href="../profile-loop-web/ProfileLoopWeb.html" class="inline-flex items-center gap-xs rounded-full px-page-margin py-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+
+        <img src="images/image_1.png" alt="You" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-card shadow-sm shrink-0">
+      </div>
+    </header>
+
+    <!-- Main Web Content -->
+    <main class="max-w-[1120px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <!-- Page Header -->
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-section-gap">
+          <a href="../plan-room-web/PlanRoomWeb.html" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline-subtle text-on-surface shadow-sm hover:bg-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Group checkout</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pay only for your individual spot — no fronting the full bill</p>
+          </div>
+        </div>
+        <span id="paid-status-pill" class="inline-flex items-center rounded-full bg-surface-card border border-outline-subtle px-page-margin py-xs text-coral-text font-label text-label-sm shadow-sm tabular-nums">
+          2/4 paid
+        </span>
+      </div>
+
+      <!-- 2-Column Checkout Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Column (7 cols): Experience Summary + Group Commitment Tracker -->
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <section aria-label="Selected experience" class="w-full rounded-card bg-surface-card border border-outline-subtle p-page-margin shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center gap-page-margin">
+            <img src="images/image_2.png" alt="Rooftop live music venue" class="w-20 h-20 rounded-input object-cover shrink-0 bg-surface">
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <span class="inline-flex self-start items-center rounded-full bg-peach-tint px-sm py-xs text-coral-text font-label text-label-sm tabular-nums">Scenes · 4 spots</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Indie live music night</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Sat, 19 Dec · 7:30 PM · Indiranagar Social</p>
+            </div>
+          </section>
+
+          <section aria-label="Group spots tracker" class="w-full rounded-card bg-surface-card border border-outline-subtle p-xl shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-page-margin">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Group spots (4)</h2>
+              <button type="button" class="font-label text-label-sm text-coral-text hover:underline">Swap / release spot</button>
+            </header>
+
+            <div class="flex flex-col divide-y divide-outline-subtle">
+              <div class="py-section-gap flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <img src="images/image_3.png" alt="Rahul" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <div class="font-title text-title-sm text-on-surface">Rahul</div>
+                    <div class="font-body text-body-sm text-on-surface-variant tabular-nums">Spot #1</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm tabular-nums">Paid · ₹499</span>
+              </div>
+
+              <div class="py-section-gap flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <img src="images/image_4.png" alt="Ananya" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <div class="font-title text-title-sm text-on-surface">Ananya</div>
+                    <div class="font-body text-body-sm text-on-surface-variant tabular-nums">Spot #2</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-mint-pill px-section-gap py-xs text-emerald-text font-label text-label-sm tabular-nums">Paid · ₹499</span>
+              </div>
+
+              <div class="py-section-gap flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <img src="images/image_1.png" alt="You" class="w-10 h-10 rounded-full object-cover ring-2 ring-coral-rose">
+                  <div>
+                    <div class="font-title text-title-sm text-on-surface">You</div>
+                    <div class="font-body text-body-sm text-coral-text tabular-nums">Spot #3 · Paying now</div>
+                  </div>
+                </div>
+                <span id="your-share-pill" class="inline-flex items-center rounded-full bg-peach-tint border border-coral-rose/20 px-section-gap py-xs text-coral-text font-label text-label-sm">Your share</span>
+              </div>
+
+              <div class="py-section-gap flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm">
+                  <img src="images/image_5.png" alt="Kabir" class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <div class="font-title text-title-sm text-on-surface">Kabir</div>
+                    <div class="font-body text-body-sm text-on-surface-variant tabular-nums">Spot #4</div>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-amber-pill px-section-gap py-xs text-amber-text font-label text-label-sm">Pending</span>
+              </div>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-outline-subtle overflow-hidden">
+              <div id="spots-progress-bar" class="h-full rounded-full bg-gradient-to-r from-coral-rose to-warm-orange transition-all duration-300" style="width: 50%;"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column (5 cols): Your Individual Share + UPI + Pay CTA -->
+        <aside class="lg:col-span-5 flex flex-col gap-lg">
+          <section aria-label="Your share breakdown" class="w-full rounded-card bg-surface-card border border-coral-rose/25 p-xl shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex flex-col gap-page-margin">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your share only</h2>
+              <span class="inline-flex items-center gap-xs rounded-full bg-mint-pill px-sm py-xs text-emerald-text font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+                <span>No fronting the full bill</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-md text-on-surface-variant">1x general entry ticket</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums">₹499</span>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-body text-body-md text-on-surface-variant">Group booking discount</span>
+                <span class="font-title text-title-sm text-emerald-text tabular-nums">-₹50</span>
+              </div>
+              <div class="border-t border-outline-subtle my-xs"></div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-title text-title-md text-on-surface">Total to pay</span>
+                <span class="font-headline text-headline-md text-on-surface tabular-nums">₹449</span>
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="Payment method" class="w-full rounded-card bg-surface-card border border-outline-subtle px-page-margin py-section-gap shadow-[0_8px_24px_rgba(0,0,0,0.05)] flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-9 h-9 rounded-full bg-peach-tint inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md text-coral-text" aria-hidden="true">account_balance_wallet</span>
+              </span>
+              <span class="font-title text-title-sm text-on-surface">UPI · Google Pay / PhonePe</span>
+            </div>
+            <button type="button" class="font-label text-label-lg text-coral-text hover:underline shrink-0">Change</button>
+          </section>
+
+          <a id="pay-cta-btn" href="../booking-confirmation-web/BookingConfirmationWeb.html" class="w-full rounded-full bg-coral-rose px-lg py-section-gap text-white font-title text-title-md font-bold shadow-[0_6px_18px_rgba(255,82,0,0.24)] inline-flex items-center justify-center tabular-nums hover:opacity-95">
+            <span>Pay ₹449 &amp; lock spot</span>
+          </a>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

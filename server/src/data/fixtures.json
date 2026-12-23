@@ -1,0 +1,448 @@
+{
+  "locations": [
+    {
+      "id": "indiranagar",
+      "label": "Indiranagar, Bengaluru",
+      "neighborhood": "Indiranagar",
+      "city": "Bengaluru",
+      "freeFriendsCount": 4
+    },
+    {
+      "id": "koramangala",
+      "label": "Koramangala, Bengaluru",
+      "neighborhood": "Koramangala",
+      "city": "Bengaluru",
+      "freeFriendsCount": 2
+    },
+    {
+      "id": "mg-road",
+      "label": "MG Road, Bengaluru",
+      "neighborhood": "MG Road",
+      "city": "Bengaluru",
+      "freeFriendsCount": 3
+    },
+    {
+      "id": "hsr",
+      "label": "HSR Layout, Bengaluru",
+      "neighborhood": "HSR Layout",
+      "city": "Bengaluru",
+      "freeFriendsCount": 1
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-indie-music",
+      "title": "Indie Live Music Night",
+      "venue": "Indiranagar Social",
+      "neighborhood": "Indiranagar",
+      "cuisineOrGenre": "Live indie bands & craft cocktails",
+      "category": "music",
+      "platform": "Scenes",
+      "dateLabel": "Sat, 7:30 PM",
+      "timeWindow": "tonight",
+      "distanceKm": 1.2,
+      "pricePerPerson": 499,
+      "rating": 4.7,
+      "matchPercent": 89,
+      "imageUrl": "/assets/venue-rooftop-live-music.jpg",
+      "timeSlots": [
+        "7:30 PM",
+        "8:30 PM",
+        "9:30 PM"
+      ],
+      "availabilityLabel": "Instant pass",
+      "interestedFriendIds": [
+        "u-rahul",
+        "u-ananya",
+        "u-sneha"
+      ]
+    },
+    {
+      "id": "exp-toit",
+      "title": "Toit Brewpub · Indiranagar",
+      "venue": "Toit Brewpub",
+      "neighborhood": "Indiranagar",
+      "cuisineOrGenre": "Craft beer & wood-fired pizza",
+      "category": "dining",
+      "platform": "Dineout",
+      "dateLabel": "Tonight, 7:30 PM",
+      "timeWindow": "tonight",
+      "distanceKm": 1.4,
+      "pricePerPerson": 600,
+      "rating": 4.6,
+      "matchPercent": 88,
+      "imageUrl": "/assets/venue-toit-brewpub.jpg",
+      "timeSlots": [
+        "7:30 PM",
+        "8:00 PM",
+        "9:00 PM"
+      ],
+      "availabilityLabel": "Tables open",
+      "interestedFriendIds": [
+        "u-ananya",
+        "u-kabir"
+      ]
+    },
+    {
+      "id": "exp-standup",
+      "title": "Saturday Stand-up Special",
+      "venue": "The Comedy Theatre",
+      "neighborhood": "Koramangala",
+      "cuisineOrGenre": "Stand-up comedy · Lineup show",
+      "category": "comedy",
+      "platform": "Scenes",
+      "dateLabel": "Sat, 8:00 PM",
+      "timeWindow": "tonight",
+      "distanceKm": 2.1,
+      "pricePerPerson": 399,
+      "rating": 4.8,
+      "matchPercent": 91,
+      "imageUrl": "/assets/venue-standup-comedy.jpg",
+      "timeSlots": [
+        "8:00 PM",
+        "10:00 PM"
+      ],
+      "availabilityLabel": "Filling fast",
+      "urgencyNote": "Few seats left",
+      "interestedFriendIds": [
+        "u-rahul",
+        "u-kabir",
+        "u-sneha"
+      ]
+    },
+    {
+      "id": "exp-courtyard",
+      "title": "The Courtyard Bistro",
+      "venue": "The Courtyard Bistro",
+      "neighborhood": "Indiranagar",
+      "cuisineOrGenre": "Mediterranean & tapas",
+      "category": "dining",
+      "platform": "Dineout",
+      "dateLabel": "Tomorrow, 1:00 PM",
+      "timeWindow": "tomorrow",
+      "distanceKm": 1.1,
+      "pricePerPerson": 550,
+      "rating": 4.5,
+      "matchPercent": 85,
+      "imageUrl": "/assets/venue-courtyard-bistro.jpg",
+      "timeSlots": [
+        "12:30 PM",
+        "1:00 PM",
+        "2:00 PM"
+      ],
+      "availabilityLabel": "20% off Dineout",
+      "interestedFriendIds": [
+        "u-ananya",
+        "u-sneha"
+      ]
+    },
+    {
+      "id": "exp-byob-rooftop",
+      "title": "Midnight Vinyl & Rooftop Bar",
+      "venue": "Skydeck Lounge",
+      "neighborhood": "MG Road",
+      "cuisineOrGenre": "Nightlife · Vinyl DJ & small plates",
+      "category": "nightlife",
+      "platform": "Scenes",
+      "dateLabel": "Tonight, 9:30 PM",
+      "timeWindow": "tonight",
+      "distanceKm": 3.4,
+      "pricePerPerson": 950,
+      "rating": 4.6,
+      "matchPercent": 84,
+      "imageUrl": "/assets/venue-rooftop-live-music.jpg",
+      "timeSlots": [
+        "9:30 PM",
+        "10:30 PM"
+      ],
+      "availabilityLabel": "Cover redeemable",
+      "urgencyNote": "Guestlist closing",
+      "interestedFriendIds": [
+        "u-rahul",
+        "u-kabir"
+      ]
+    },
+    {
+      "id": "exp-truffle-spice",
+      "title": "Bombay Brasserie Kitchen",
+      "venue": "Bombay Brasserie",
+      "neighborhood": "Indiranagar",
+      "cuisineOrGenre": "Modern Indian & spiced cocktails",
+      "category": "dining",
+      "platform": "Dineout",
+      "dateLabel": "Tomorrow, 8:00 PM",
+      "timeWindow": "tomorrow",
+      "distanceKm": 0.9,
+      "pricePerPerson": 850,
+      "rating": 4.7,
+      "matchPercent": 90,
+      "imageUrl": "/assets/venue-rooftop-dining.jpg",
+      "timeSlots": [
+        "7:00 PM",
+        "8:00 PM",
+        "9:15 PM"
+      ],
+      "availabilityLabel": "Tables open",
+      "interestedFriendIds": [
+        "u-ananya",
+        "u-rahul",
+        "u-kabir"
+      ]
+    },
+    {
+      "id": "exp-acoustic-sunday",
+      "title": "Sunday Acoustic Unplugged",
+      "venue": "The Courtyard Stage",
+      "neighborhood": "HSR Layout",
+      "cuisineOrGenre": "Live acoustic duo & chai-tapas",
+      "category": "music",
+      "platform": "Scenes",
+      "dateLabel": "Sun, 6:00 PM",
+      "timeWindow": "weekend",
+      "distanceKm": 4.2,
+      "pricePerPerson": 449,
+      "rating": 4.6,
+      "matchPercent": 87,
+      "imageUrl": "/assets/venue-courtyard-bistro.jpg",
+      "timeSlots": [
+        "6:00 PM",
+        "7:30 PM"
+      ],
+      "availabilityLabel": "Open seating",
+      "interestedFriendIds": [
+        "u-sneha",
+        "u-ananya"
+      ]
+    },
+    {
+      "id": "exp-open-mic",
+      "title": "Late Night Crowd Work Comedy",
+      "venue": "HSR Laugh Club",
+      "neighborhood": "Koramangala",
+      "cuisineOrGenre": "Comedy · Interactive crowd work",
+      "category": "comedy",
+      "platform": "Scenes",
+      "dateLabel": "Sun, 9:00 PM",
+      "timeWindow": "weekend",
+      "distanceKm": 2.8,
+      "pricePerPerson": 349,
+      "rating": 4.4,
+      "matchPercent": 82,
+      "imageUrl": "/assets/venue-standup-comedy.jpg",
+      "timeSlots": [
+        "9:00 PM",
+        "10:30 PM"
+      ],
+      "availabilityLabel": "Seats available",
+      "interestedFriendIds": [
+        "u-kabir",
+        "u-sneha"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-1",
+      "actorNames": "Rahul & 2 others",
+      "actionText": "saved",
+      "experienceId": "exp-indie-music",
+      "experienceTitle": "Indie Live Music Night",
+      "venueName": "Indiranagar Social",
+      "timeAgo": "14m ago",
+      "friendIds": [
+        "u-rahul",
+        "u-kabir",
+        "u-sneha"
+      ]
+    },
+    {
+      "id": "act-2",
+      "actorNames": "Ananya & Kabir",
+      "actionText": "shortlisted",
+      "experienceId": "exp-toit",
+      "experienceTitle": "Toit Brewpub · Indiranagar",
+      "venueName": "100 Feet Road",
+      "timeAgo": "48m ago",
+      "friendIds": [
+        "u-ananya",
+        "u-kabir"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "saturday-night-out",
+      "title": "Saturday night out",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "dateLabel": "Sat, 19 Dec · 7:30 PM",
+      "budgetMin": 300,
+      "budgetMax": 650,
+      "status": "voting",
+      "statusLabel": "Voting ends in 2h",
+      "primaryExperienceId": "exp-indie-music",
+      "participants": [
+        {
+          "friendId": "u-aarav",
+          "name": "Aarav Sharma",
+          "avatarUrl": "/assets/avatar-aarav.jpg",
+          "rsvp": "going",
+          "isHost": true
+        },
+        {
+          "friendId": "u-rahul",
+          "name": "Rahul",
+          "avatarUrl": "/assets/avatar-rahul.jpg",
+          "rsvp": "going"
+        },
+        {
+          "friendId": "u-ananya",
+          "name": "Ananya",
+          "avatarUrl": "/assets/avatar-ananya.jpg",
+          "rsvp": "going"
+        },
+        {
+          "friendId": "u-kabir",
+          "name": "Kabir",
+          "avatarUrl": "/assets/avatar-kabir.jpg",
+          "rsvp": "pending"
+        },
+        {
+          "friendId": "u-sneha",
+          "name": "Sneha",
+          "avatarUrl": "/assets/avatar-sneha.jpg",
+          "rsvp": "maybe"
+        }
+      ],
+      "voteOptions": [
+        {
+          "id": "opt-indie-music",
+          "experienceId": "exp-indie-music",
+          "title": "Indie Live Music Night",
+          "venue": "Indiranagar Social",
+          "pricePerPerson": 499,
+          "matchPercent": 89,
+          "voterIds": [
+            "u-aarav",
+            "u-rahul",
+            "u-ananya"
+          ]
+        },
+        {
+          "id": "opt-toit",
+          "experienceId": "exp-toit",
+          "title": "Toit Rooftop Bistro",
+          "venue": "Toit Brewpub · Indiranagar",
+          "pricePerPerson": 600,
+          "matchPercent": 88,
+          "voterIds": [
+            "u-kabir"
+          ]
+        },
+        {
+          "id": "opt-standup",
+          "experienceId": "exp-standup",
+          "title": "Saturday Stand-up Special",
+          "venue": "The Comedy Theatre",
+          "pricePerPerson": 399,
+          "matchPercent": 91,
+          "voterIds": [
+            "u-sneha"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg-seed-1",
+          "senderId": "u-rahul",
+          "senderName": "Rahul",
+          "senderAvatarUrl": "/assets/avatar-rahul.jpg",
+          "text": "Should we grab dinner nearby before the music starts?",
+          "timestamp": "8:14 PM"
+        },
+        {
+          "id": "msg-seed-2",
+          "senderId": "u-aarav",
+          "senderName": "Aarav Sharma",
+          "senderAvatarUrl": "/assets/avatar-aarav.jpg",
+          "text": "Yes! Let's lock the tickets first and add a Dineout spot.",
+          "timestamp": "8:16 PM"
+        }
+      ],
+      "inviteUrl": "https://gather.app/plans/saturday-night-out",
+      "createdAt": "2026-12-20T13:34:52.671Z",
+      "updatedAt": "2026-12-20T13:34:52.671Z"
+    },
+    {
+      "id": "sunday-brunch",
+      "title": "Sunday courtyard brunch",
+      "date": "2026-12-20",
+      "time": "13:00",
+      "dateLabel": "Sun, 20 Dec · 1:00 PM",
+      "budgetMin": 400,
+      "budgetMax": 800,
+      "status": "checkout",
+      "statusLabel": "Payment open",
+      "primaryExperienceId": "exp-courtyard",
+      "winnerOptionId": "opt-courtyard",
+      "participants": [
+        {
+          "friendId": "u-aarav",
+          "name": "Aarav Sharma",
+          "avatarUrl": "/assets/avatar-aarav.jpg",
+          "rsvp": "going",
+          "isHost": true
+        },
+        {
+          "friendId": "u-ananya",
+          "name": "Ananya",
+          "avatarUrl": "/assets/avatar-ananya.jpg",
+          "rsvp": "going"
+        },
+        {
+          "friendId": "u-sneha",
+          "name": "Sneha",
+          "avatarUrl": "/assets/avatar-sneha.jpg",
+          "rsvp": "going"
+        }
+      ],
+      "voteOptions": [
+        {
+          "id": "opt-courtyard",
+          "experienceId": "exp-courtyard",
+          "title": "The Courtyard Bistro",
+          "venue": "Indiranagar",
+          "pricePerPerson": 550,
+          "matchPercent": 85,
+          "voterIds": [
+            "u-aarav",
+            "u-ananya",
+            "u-sneha"
+          ]
+        },
+        {
+          "id": "opt-acoustic",
+          "experienceId": "exp-acoustic-sunday",
+          "title": "Sunday Acoustic Unplugged",
+          "venue": "The Courtyard Stage",
+          "pricePerPerson": 449,
+          "matchPercent": 87,
+          "voterIds": []
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg-brunch-1",
+          "senderId": "u-ananya",
+          "senderName": "Ananya",
+          "senderAvatarUrl": "/assets/avatar-ananya.jpg",
+          "text": "Table reserved in the garden courtyard! Split pay is live.",
+          "timestamp": "10:02 AM"
+        }
+      ],
+      "inviteUrl": "https://gather.app/plans/sunday-brunch",
+      "createdAt": "2026-12-20T13:34:52.671Z",
+      "updatedAt": "2026-12-20T13:34:52.671Z"
+    }
+  ]
+}
